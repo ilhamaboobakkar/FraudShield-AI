@@ -2,9 +2,9 @@
 
 **Intelligent Credit Card Fraud Detection System**
 
-FraudShield AI is an individual college machine learning project and a local Streamlit application for flagging potentially fraudulent card transactions for review. The application scores compatible anonymized data and displays the results of a historical held-out evaluation.
+FraudShield AI is an individual college machine learning project and a Streamlit application for flagging potentially fraudulent card transactions for review. The application scores compatible anonymized data and displays the results of a historical held-out evaluation.
 
-[Installation](docs/INSTALLATION.md) · [User guide](docs/USER_GUIDE.md) · [Model card](docs/MODEL_CARD.md) · [Architecture](docs/PROJECT_ARCHITECTURE.md)
+[Installation](docs/INSTALLATION.md) · [User guide](docs/USER_GUIDE.md) · [Model card](docs/MODEL_CARD.md) · [Architecture](docs/PROJECT_ARCHITECTURE.md) · [Community Cloud deployment](STREAMLIT_DEPLOYMENT.md)
 
 ## Problem and proposed solution
 
@@ -68,9 +68,9 @@ flowchart LR
 app.py                 Streamlit entry point
 ui/                    Pages, artifact loaders, and CSV validation
 src/                   Preprocessing, training, evaluation, and inference
-assets/                Local branding and optional demo rows
+assets/                Branding and matching training demo rows
 data/                  Local CSV and processed split files
-models/                Public metadata and local fitted binaries
+models/                Final inference pipeline and metadata
 notebooks/             EDA source and evaluation notebook
 outputs/               Saved reports, charts, and QA results
 screenshots/           Actual application captures
@@ -96,10 +96,12 @@ $projectPython = '.\.venv\Scripts\python.exe'
 Place a trusted `models/best_model.joblib` and its matching `models/model_metadata.json` in `models/`. Use the matching local `assets/demo_transactions.json` for demo buttons and the demo CSV. For dataset checks and reproduction, download `creditcard.csv` from Kaggle and put it in `data/`. The application loads its reports from `outputs/`. [Artifact sources, verification, and Git commands](docs/INSTALLATION.md)
 
 ```powershell
-& $projectPython -m streamlit run app.py
+& $projectPython -m streamlit run app.py --server.address 127.0.0.1
 ```
 
 Open the URL printed by Streamlit, normally `http://127.0.0.1:8501`. The prepared application runs locally with its saved artifacts.
+
+Community Cloud uses root-level `app.py`, Python 3.13, and the runtime pins in `requirements.txt`. The deployed app uses the saved model, demo rows, reports, and charts. [Deployment instructions and artifact checklist](STREAMLIT_DEPLOYMENT.md)
 
 ## Demo, testing, and reproduction
 

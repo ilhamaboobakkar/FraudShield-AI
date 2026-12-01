@@ -191,7 +191,7 @@ def show_batch_analysis() -> None:
         st.subheader("Prepare your CSV")
         st.write(f"Upload up to {max_rows:,} transactions ({max_mb:g} MB, {MAX_COLUMNS} columns) with the 30 numeric model features. "
                  "Include a Class column with 0 for genuine and 1 for fraud to evaluate labels separately.")
-        st.caption("Files stay in this local session’s memory. Use anonymized features only and omit payment credentials.")
+        st.caption("Uploads are processed in this server session’s memory. Use anonymized features only and omit payment credentials.")
         _input_downloads(model)
         try:
             # Keep the browser's CSV filter. Handle the suffix below so rejected

@@ -34,7 +34,11 @@ def _upload(app, name: str, content: bytes) -> None:
 def test_browser_error_details_are_disabled() -> None:
     config = tomllib.loads((theme.PROJECT_ROOT / ".streamlit/config.toml").read_text(encoding="utf-8"))
     assert config["client"]["showErrorDetails"] == "none"
-    assert config["server"]["address"] == "127.0.0.1"
+
+
+def test_deployment_config_leaves_bind_settings_to_the_host() -> None:
+    config = tomllib.loads((theme.PROJECT_ROOT / ".streamlit/config.toml").read_text(encoding="utf-8"))
+    assert {"address", "port"}.isdisjoint(config["server"])
 
 
 def test_upload_rejects_non_csv_before_parsing(monkeypatch: pytest.MonkeyPatch) -> None:

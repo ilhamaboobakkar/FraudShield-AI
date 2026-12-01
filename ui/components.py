@@ -34,7 +34,7 @@ def sidebar_brand() -> None:
 def footer() -> None:
     st.html('''<footer class="fs-footer">
         <strong>FraudShield AI</strong>
-        <span>Academic prototype · Historical data · Local inference</span>
+        <span>Academic prototype · Historical data · Server-side inference</span>
     </footer>''')
 
 

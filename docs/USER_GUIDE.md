@@ -1,13 +1,13 @@
 # FraudShield AI user guide
 
-FraudShield AI is a local academic prototype for scoring anonymized transactions and reviewing a historical fraud-detection experiment. Its output helps prioritize review. Scores are uncalibrated estimates.
+FraudShield AI is an academic prototype for scoring anonymized transactions and reviewing a historical fraud-detection experiment. Its output helps prioritize review. Scores are uncalibrated estimates.
 
 ## Start a local session
 
 From the project root on Windows, start the app with the working virtual environment.
 
 ```powershell
-& '.\.venv\Scripts\python.exe' -m streamlit run app.py
+& '.\.venv\Scripts\python.exe' -m streamlit run app.py --server.address 127.0.0.1
 ```
 
 Open the loopback URL printed in your terminal. The [installation guide](INSTALLATION.md) explains the required model and demo files.
@@ -34,7 +34,7 @@ The demo values come from the training split. The app expects the same anonymize
 ## Batch CSV analysis
 
 1. Use **Download CSV template** for the exact feature headers or **Download training demo CSV** for three matching training examples.
-2. Upload the UTF-8 CSV, review the preview, then select **Analyze CSV**. The file is processed in the local session. The default limit is 50 MiB and 50,000 rows, with at most 256 columns.
+2. Upload the UTF-8 CSV, review the preview, then select **Analyze CSV**. The server processes the file in the current session’s memory. The default limit is 50 MiB and 50,000 rows, with at most 256 columns. For a hosted demo, use the bundled training examples or other data authorized for cloud processing.
 3. Use the predicted-class and minimum-score filters to inspect the table. The optional `Class` column accepts `0` or `1`. Metrics for that labeled upload are shown separately from official test results.
 4. Use **Download all predictions** or **Download flagged transactions**. The downloads include the input features, score, cutoff, and decision. Supported source IDs are preserved. Other columns are excluded from the prediction workflow.
 

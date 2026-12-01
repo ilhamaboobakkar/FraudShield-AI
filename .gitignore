@@ -54,9 +54,7 @@ tmp/
 /outputs/private/
 fraudshield-prediction*.csv
 fraudshield-flagged*.csv
-/assets/demo_transactions.json
 /notebooks/eda.ipynb
-/outputs/eda/charts/10_amount_vs_time_scatter.html
 /outputs/evaluation/test_predictions.csv
 /outputs/training/*_validation_scores.npz
 models/**/*.joblib
@@ -65,6 +63,8 @@ models/**/*.pickle
 models/**/*.onnx
 models/**/*.skops
 models/**/*.sav
+# Only the finalized, checksum-verified pipeline is packaged for deployment.
+!/models/best_model.joblib
 
 # Local submission packages
 *.[zZ][iI][pP]

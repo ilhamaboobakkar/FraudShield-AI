@@ -30,15 +30,15 @@ Install the recorded package versions only in a new environment. Use `pip check`
 & $projectPython -m pip check
 ```
 
-[`requirements.txt`](../requirements.txt) lists direct runtime, notebook, test, and benchmark dependencies. [`requirements-lock.txt`](../requirements-lock.txt) records the installed dependency versions for Windows and Python 3.13.1. It pins versions and leaves package sources and hashes unspecified. For a different platform or Python version, validate the package set and the saved pipeline before relying on it.
+[`requirements-lock.txt`](../requirements-lock.txt) records the Windows development environment for Python 3.13.1, including notebook, test, and benchmark packages. [`requirements.txt`](../requirements.txt) pins the smaller Community Cloud runtime. [Community Cloud deployment](../STREAMLIT_DEPLOYMENT.md)
 
 ## Obtain the data and local artifacts
 
 | File or directory | How to obtain it | Used for |
 | --- | --- | --- |
 | `data/creditcard.csv` | Download the original file from the Kaggle dataset page and extract it into `data/` | Dataset checks, split reconstruction, training, and evaluation |
-| `models/best_model.joblib` and `models/model_metadata.json` | Copy the pair from a trusted working copy of FraudShield AI. To build a new pair locally, follow the reproduction steps below. | Single and batch scoring |
-| `assets/demo_transactions.json` | Copy this matching file from an authorized local copy of the evaluated project | The three training examples and the downloadable batch demo |
+| `models/best_model.joblib` and `models/model_metadata.json` | Use the pair included in the deployment branch or copy it from a trusted working copy | Single and batch scoring |
+| `assets/demo_transactions.json` | Use the matching deployment asset or copy it from an authorized working copy | The three training examples and the downloadable batch demo |
 | `outputs/eda/`, `outputs/training/`, and `outputs/evaluation/` | Use the saved aggregate reports and charts in the source checkout | Dashboard, Data Analytics, and Model Performance |
 | `data/processed/` and the other model binaries | Run the reproduction steps in a separate local copy | Regenerating splits, candidate models, and held-out evaluation |
 
@@ -52,7 +52,7 @@ $modelHash = (Get-FileHash -LiteralPath 'models/best_model.joblib' -Algorithm SH
 if ($modelHash -ne $modelMetadata.artifact_sha256) {
     throw 'The model does not match its metadata.'
 }
-& $projectPython -m streamlit run app.py
+& $projectPython -m streamlit run app.py --server.address 127.0.0.1
 ```
 
 Open the local URL printed by Streamlit, usually `http://127.0.0.1:8501`. After dependencies and artifacts are available locally, scoring and saved reports work offline. Press `Ctrl+C` in the terminal to stop the server. [User guide](USER_GUIDE.md)
@@ -92,15 +92,13 @@ Use a **separate working copy** for the following reconstruction. These commands
 
 ## Repository preflight
 
-At the 25 November 2026 preflight, the inspected workspace had no Git metadata. Tracked files and history could not be audited. The working-tree size scan outside environments and caches found one file above GitHub’s regular 100 MiB limit. GitHub issues a warning above 50 MiB. [GitHub file limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+The raw dataset is above GitHub’s regular 100 MiB file limit. The selected model is 346,249 bytes and can use regular Git. [GitHub file limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
 
 | File | Size | Repository treatment |
 | --- | ---: | --- |
 | `data/creditcard.csv` | 150,828,752 bytes (143.84 MiB) | Local only. Recipients obtain the file from Kaggle. |
 
-The staging dry run used a temporary Git index. It listed **139** files, with `outputs/training/threshold_analysis.csv` the largest at **23.23 MiB**. The redacted scan found no common credential signatures in the candidate text files. The original workspace and its files stayed outside the staging operation.
-
-The repository rules also keep processed data, serialized models, row-level predictions, raw demo examples, private uploads, and submission ZIP files local. The executed EDA notebook contains a raw row preview, so its source-only copy is provided in `notebooks/eda_source.ipynb`. The saved PNG scatter plot provides a fallback when the row-level interactive EDA HTML is absent. Git ignore rules apply to untracked files. Inspect any other checkout for files already in its index. [Git ignore behavior](https://git-scm.com/docs/gitignore)
+The repository rules keep processed data, candidate model binaries, row-level test predictions, private uploads, and submission ZIP files local. The finalized model, three anonymized training examples, and sampled EDA scatter chart are included for deployment. The executed EDA notebook contains a raw row preview, so use its source-only copy at `notebooks/eda_source.ipynb` for sharing. Git ignore rules apply to untracked files. Inspect any other checkout for files already in its index. [Git ignore behavior](https://git-scm.com/docs/gitignore)
 
 On an existing checkout, start with `git status`. In this workspace, run the following initialization only when you are ready to create a local repository. It does not contact GitHub.
 
@@ -109,19 +107,19 @@ git rev-parse --show-toplevel
 # If the preceding command reports that this is not a Git repository
 git init -b main
 git status --short --branch
-git check-ignore -v -- .env .env.local .streamlit/secrets.toml data/creditcard.csv models/best_model.joblib assets/demo_transactions.json
+git check-ignore -v -- .env .env.local .streamlit/secrets.toml data/creditcard.csv data/processed/ outputs/evaluation/test_predictions.csv
 ```
 
 Preview the candidate files before staging. The path list allows standard Git ignore rules to exclude local artifacts.
 
 ```powershell
-$projectPaths = @('.gitignore', '.env.example', '.streamlit/config.toml', 'README.md', 'requirements.txt', 'requirements-lock.txt', 'app.py', 'docs', 'src', 'ui', 'tests', 'scripts', 'assets', 'notebooks', 'models', 'outputs', 'screenshots', 'data/.gitkeep')
+$projectPaths = @('.gitignore', '.env.example', '.streamlit/config.toml', 'README.md', 'STREAMLIT_DEPLOYMENT.md', 'requirements.txt', 'requirements-lock.txt', 'app.py', 'docs', 'src', 'ui', 'tests', 'scripts', 'assets', 'notebooks', 'models', 'outputs', 'screenshots', 'data/.gitkeep')
 git add --dry-run -- $projectPaths
 # Run the next line only after reviewing the dry-run list
 git add -- $projectPaths
 git diff --cached --name-only
 git diff --cached --stat
-git ls-files -- .env .env.local .streamlit/secrets.toml data/creditcard.csv models/best_model.joblib assets/demo_transactions.json
+git ls-files -- .env .env.local .streamlit/secrets.toml data/creditcard.csv data/processed/ outputs/evaluation/test_predictions.csv
 git grep --cached -I -l -E -e 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|(AKIA|ASIA)[A-Z0-9]{16}' -- .
 ```
 

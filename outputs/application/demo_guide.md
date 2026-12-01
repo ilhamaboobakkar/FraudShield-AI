@@ -5,7 +5,7 @@
 From the project root in PowerShell, run:
 
 ```powershell
-& '.\.venv\Scripts\python.exe' -m streamlit run app.py
+& '.\.venv\Scripts\python.exe' -m streamlit run app.py --server.address 127.0.0.1
 ```
 
 Open the local URL printed by Streamlit. The Dashboard and About Project include the **College demo guide**. Keep the model and its matching metadata in `models/`, and keep the supplied reports under `outputs/`.
