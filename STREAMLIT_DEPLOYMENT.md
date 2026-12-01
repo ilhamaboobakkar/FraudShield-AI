@@ -98,6 +98,28 @@ The current workspace uses remote `origin`. For a new repository, [connect its G
 
 If a model warning appears, check that both model files were committed on the deployed branch and that the SHA-256 matches. If dependency installation fails, check the selected Python version and the exact package named in the app logs. If a demo, chart, or report is missing, check the deployed branch for the exact filename and capitalization.
 
+## Recover from a missing import on Community Cloud
+
+For `ModuleNotFoundError: No module named 'plotly'`, confirm that the app is connected to this repository, branch `main`, and entry point `app.py`. Check that the app uses Python 3.13 and that the deployed branch has the root manifest with `plotly==6.9.0`. The development snapshot `requirements-lock.txt` stays separate. [Dependency file precedence](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies)
+
+```powershell
+git show HEAD:requirements.txt | Select-String '^plotly=='
+git ls-remote origin refs/heads/main
+```
+
+From `main`, publish the verified dependency and documentation changes when ready.
+
+```powershell
+git add -- requirements.txt STREAMLIT_DEPLOYMENT.md
+git diff --cached --name-status
+git commit -m "Verify Streamlit Cloud runtime dependencies"
+git push origin main
+```
+
+After pushing a manifest update, open **Manage app** and inspect the dependency installation log. Expect a successful install from `requirements.txt`. If the app continues to use an old environment, select **Reboot** from its menu and check the build log again. If the deployment was created with the wrong Python version, Community Cloud requires redeploying the app to select Python 3.13. [Reboot instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/reboot-your-app) · [Change Python version](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/upgrade-python)
+
+Community Cloud installs the manifest directly. The manifest was verified in a clean Linux Python 3.13 checkout with all six pages, the bundled single-transaction and batch demos, and the trusted saved model. Matplotlib and Seaborn are used to generate reports offline. The app serves the resulting files.
+
 The model and static reports use Streamlit caches. Uploaded data is processed in memory on the hosted Streamlit server and kept in the uploader’s session. Use the bundled demo or other data authorized for cloud processing. For a reliable demonstration, use the three-row CSV and open the hosted URL before presenting.
 
 ## Local verification record
