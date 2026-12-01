@@ -1,0 +1,796 @@
+{
+  "schema_version": 1,
+  "phase": 5,
+  "step": 4,
+  "created_at_utc": "2026-11-24T10:20:09.398237+00:00",
+  "status": "pass",
+  "ready_for_streamlit_integration": true,
+  "checks_passed": 31,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "id": 1,
+      "check": "Original CSV unchanged",
+      "status": "pass",
+      "evidence": {
+        "source_csv_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89"
+      }
+    },
+    {
+      "id": 2,
+      "check": "Test split matches Phase 2",
+      "status": "pass",
+      "evidence": {
+        "source_csv_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+        "split_report_sha256": "768c05efef1971015bb5975edc08899c6163749382148272e505e539664db680",
+        "split_indices_sha256": "0c00231a5fcfd02ab528ceaf5597e30bc5316845687c86c88a4c65dc351870cc",
+        "test_bundle": "test.joblib",
+        "test_bundle_sha256": "12f413cbe2cf34d1799b4a7a21a776292b0cfc142266468eed48dd5fc16db08c",
+        "rows": 42722,
+        "fraud_rows": 74,
+        "genuine_rows": 42648,
+        "feature_order": [
+          "Time",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6",
+          "V7",
+          "V8",
+          "V9",
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14",
+          "V15",
+          "V16",
+          "V17",
+          "V18",
+          "V19",
+          "V20",
+          "V21",
+          "V22",
+          "V23",
+          "V24",
+          "V25",
+          "V26",
+          "V27",
+          "V28",
+          "Amount"
+        ],
+        "source_row_id_overlap": 0,
+        "crossing_duplicate_groups": 0
+      }
+    },
+    {
+      "id": 3,
+      "check": "Test IDs disjoint from training and validation",
+      "status": "pass",
+      "evidence": {
+        "overlap_rows": {
+          "train": 0,
+          "validation": 0
+        },
+        "unique_test_ids": 42722
+      }
+    },
+    {
+      "id": 4,
+      "check": "Feature order and names match",
+      "status": "pass",
+      "evidence": [
+        "Time",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "Amount"
+      ]
+    },
+    {
+      "id": 5,
+      "check": "Test class distribution unchanged",
+      "status": "pass",
+      "evidence": {
+        "genuine": 42648,
+        "fraud": 74
+      }
+    },
+    {
+      "id": 6,
+      "check": "Test inference skips SMOTE",
+      "status": "pass",
+      "evidence": {
+        "guarded_methods": [
+          "Pipeline.fit",
+          "Pipeline.fit_transform",
+          "Pipeline.fit",
+          "Pipeline.fit_transform",
+          "Pipeline.fit_resample",
+          "ColumnTransformer.fit",
+          "ColumnTransformer.fit_transform",
+          "SimpleImputer.fit",
+          "StandardScaler.fit",
+          "StandardScaler.partial_fit",
+          "LogisticRegression.fit",
+          "RandomForestClassifier.fit",
+          "AdaptiveSMOTE.fit_resample",
+          "SMOTE.fit_resample",
+          "RandomizedSearchCV.fit"
+        ],
+        "calls": [],
+        "replayed_rows_by_model": {
+          "logistic_regression": 42722,
+          "random_forest": 42722,
+          "smote_logistic_regression": 42722,
+          "tuned_random_forest": 42722,
+          "weighted_logistic_regression": 42722,
+          "weighted_random_forest": 42722
+        }
+      }
+    },
+    {
+      "id": 7,
+      "check": "Selected model checksum matches",
+      "status": "pass",
+      "evidence": {
+        "best_model_sha256": "b1a87c2118310fa45c6e95da79026b0cf9ca448efffb9f53812c6c9085388b69"
+      }
+    },
+    {
+      "id": 8,
+      "check": "Frozen artifacts and inference-only replay",
+      "status": "pass",
+      "evidence": {
+        "phase4_artifact_hashes_match": true,
+        "unchanged_during_replay": true,
+        "fit_calls": 0
+      }
+    },
+    {
+      "id": 9,
+      "check": "No test preprocessing fit",
+      "status": "pass",
+      "evidence": {
+        "guarded_methods": [
+          "Pipeline.fit",
+          "Pipeline.fit_transform",
+          "Pipeline.fit",
+          "Pipeline.fit_transform",
+          "Pipeline.fit_resample",
+          "ColumnTransformer.fit",
+          "ColumnTransformer.fit_transform",
+          "SimpleImputer.fit",
+          "StandardScaler.fit",
+          "StandardScaler.partial_fit",
+          "LogisticRegression.fit",
+          "RandomForestClassifier.fit",
+          "AdaptiveSMOTE.fit_resample",
+          "SMOTE.fit_resample",
+          "RandomizedSearchCV.fit"
+        ],
+        "calls": [],
+        "replayed_rows_by_model": {
+          "logistic_regression": 42722,
+          "random_forest": 42722,
+          "smote_logistic_regression": 42722,
+          "tuned_random_forest": 42722,
+          "weighted_logistic_regression": 42722,
+          "weighted_random_forest": 42722
+        }
+      }
+    },
+    {
+      "id": 10,
+      "check": "No test-driven hyperparameter changes",
+      "status": "pass",
+      "evidence": {
+        "frozen_artifact_and_training_reference_hashes": {
+          "hyperparameter_results.json": "f33f50e44e41709c9e2cf996661b995353f881400edd663c327452638c0e13a8",
+          "model_metadata.json": "e97c092209261493fc46490bf458a48caa604dfa372df43155a65d3a095e2da0"
+        },
+        "tuning_calls": 0
+      }
+    },
+    {
+      "id": 11,
+      "check": "Frozen validation threshold",
+      "status": "pass",
+      "evidence": {
+        "frozen_cutoffs": {
+          "weighted_random_forest": 0.3386318023100041,
+          "logistic_regression": 0.20078332048581157,
+          "random_forest": 0.4353959201111163,
+          "smote_logistic_regression": 0.9394088334254554,
+          "tuned_random_forest": 0.49814775507821274,
+          "weighted_logistic_regression": 0.9999997985851167
+        }
+      }
+    },
+    {
+      "id": 12,
+      "check": "Phase 4 model selection preserved",
+      "status": "pass",
+      "evidence": {
+        "selected_model": "weighted_random_forest",
+        "selection_partition": "validation"
+      }
+    },
+    {
+      "id": 13,
+      "check": "Accuracy, precision, recall, F1 and F2",
+      "status": "pass",
+      "evidence": "Recomputed from integer counts and matched the per-class CSV rows."
+    },
+    {
+      "id": 14,
+      "check": "Confusion matrix matches predictions",
+      "status": "pass",
+      "evidence": {
+        "selected_matrix": [
+          [
+            42635,
+            13
+          ],
+          [
+            10,
+            64
+          ]
+        ],
+        "all_models": 6
+      }
+    },
+    {
+      "id": 15,
+      "check": "Confusion counts sum to test size",
+      "status": "pass",
+      "evidence": {
+        "transactions_per_model": 42722
+      }
+    },
+    {
+      "id": 16,
+      "check": "ROC-AUC uses continuous scores",
+      "status": "pass",
+      "evidence": {
+        "input": "continuous Class 1 scores",
+        "selected_roc_auc": 0.9815974704304755
+      }
+    },
+    {
+      "id": 17,
+      "check": "Average precision calculation",
+      "status": "pass",
+      "evidence": {
+        "verified_by": "sklearn average_precision_score and independent recall-step sum",
+        "selected_ap": 0.8784948773282242
+      }
+    },
+    {
+      "id": 18,
+      "check": "Trapezoidal PR-AUC is separately calculated",
+      "status": "pass",
+      "evidence": {
+        "verified_by": "numpy.trapezoid",
+        "average_precision_minus_trapezoidal_area": {
+          "weighted_random_forest": 0.0003926271441405671,
+          "logistic_regression": 0.0011152297165994973,
+          "random_forest": 0.00017813657517840031,
+          "smote_logistic_regression": 0.0011844484014801315,
+          "tuned_random_forest": 0.00021006664778089323,
+          "weighted_logistic_regression": -0.027436879072130105
+        }
+      }
+    },
+    {
+      "id": 19,
+      "check": "Zero-division inputs handled",
+      "status": "pass",
+      "evidence": {
+        "fixture_confusion_matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "warnings": 0
+      }
+    },
+    {
+      "id": 20,
+      "check": "Reported metrics are finite and in range",
+      "status": "pass",
+      "evidence": "Checked all model metrics, including signed MCC and nonnegative inference time."
+    },
+    {
+      "id": 21,
+      "check": "Required evaluation files present",
+      "status": "pass",
+      "evidence": {
+        "required_files": [
+          "outputs/evaluation/test_metrics.json",
+          "outputs/evaluation/model_comparison.csv",
+          "outputs/evaluation/classification_report.csv",
+          "outputs/evaluation/confusion_matrix.csv",
+          "outputs/evaluation/test_predictions.csv",
+          "outputs/evaluation/evaluation_metadata.json",
+          "outputs/evaluation/evaluation_report.md",
+          "outputs/evaluation/evaluation_summary.json",
+          "outputs/evaluation/presentation_summary.md",
+          "notebooks/model_evaluation.ipynb"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "id": 22,
+      "check": "All ten charts readable",
+      "status": "pass",
+      "evidence": {
+        "pngs": [
+          {
+            "file": "outputs/evaluation/charts/01_best_model_confusion_matrix.png",
+            "dimensions": [
+              2280,
+              1536
+            ],
+            "dpi": 240.0,
+            "sha256": "c8926045a35265eea70f44e8ebf8ffdeb8d4602e70ba0df1ea1f63808756d22b"
+          },
+          {
+            "file": "outputs/evaluation/charts/02_normalized_confusion_matrix.png",
+            "dimensions": [
+              2280,
+              1536
+            ],
+            "dpi": 240.0,
+            "sha256": "f1bf3c2ddefe6e4ac3bf01a7af517494bf3b891322be541bb7f93abcd3083349"
+          },
+          {
+            "file": "outputs/evaluation/charts/03_model_comparison.png",
+            "dimensions": [
+              2760,
+              1440
+            ],
+            "dpi": 240.0,
+            "sha256": "487baf24bc220ab7692a36474028d9a79c9bcb3f93a2e01902cd3525a9f4f82d"
+          },
+          {
+            "file": "outputs/evaluation/charts/04_roc_curves.png",
+            "dimensions": [
+              3000,
+              1680
+            ],
+            "dpi": 240.0,
+            "sha256": "6cd9bfac66be31313305553edf3fb41f64bace4bd61bb3e31d16480611dc0f40"
+          },
+          {
+            "file": "outputs/evaluation/charts/05_precision_recall_curves.png",
+            "dimensions": [
+              3216,
+              1536
+            ],
+            "dpi": 240.0,
+            "sha256": "964e4c358d2f02a086294713af115c812bf687d7cef1c2012d8ec4e8a26397eb"
+          },
+          {
+            "file": "outputs/evaluation/charts/06_precision_recall_f1_comparison.png",
+            "dimensions": [
+              2880,
+              1540
+            ],
+            "dpi": 240.0,
+            "sha256": "df18ab7ba20fc99c7f981f3abd5ef34ce0276157132cd8280a676ab03f681e68"
+          },
+          {
+            "file": "outputs/evaluation/charts/07_false_positive_false_negative_comparison.png",
+            "dimensions": [
+              2880,
+              1540
+            ],
+            "dpi": 240.0,
+            "sha256": "686b01db8ba6d0239772a8202780f46b9274d63f744eb0668bc0a7acef0561fa"
+          },
+          {
+            "file": "outputs/evaluation/charts/08_average_precision_comparison.png",
+            "dimensions": [
+              2880,
+              1540
+            ],
+            "dpi": 240.0,
+            "sha256": "739515fef684560dca33f22ed86f11ae78fcc5faa3a8451cef261fda0b8977f5"
+          },
+          {
+            "file": "outputs/evaluation/charts/09_prediction_score_distribution.png",
+            "dimensions": [
+              2760,
+              1536
+            ],
+            "dpi": 240.0,
+            "sha256": "1afdd33cf86d38532f363dd13ee0c49b2e6d53ecb0bc1bd08e950563fcb77116"
+          },
+          {
+            "file": "outputs/evaluation/charts/10_fraud_detection_summary.png",
+            "dimensions": [
+              2760,
+              1536
+            ],
+            "dpi": 240.0,
+            "sha256": "733fa53b8a6df43ffa656b8cd424a5c73abb16f39a5252758a4dbf6115d4ecde"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "id": 23,
+      "check": "Evaluation and presentation reports match source metrics",
+      "status": "pass",
+      "evidence": {
+        "matched_model_table_rows": 24,
+        "expected_rows": 24,
+        "local_links_verified": true,
+        "summary_metrics_and_source_hashes_verified": true
+      }
+    },
+    {
+      "id": 24,
+      "check": "Model comparison CSV matches evaluated rows",
+      "status": "pass",
+      "evidence": {
+        "model_rows": [
+          "weighted_random_forest",
+          "logistic_regression",
+          "random_forest",
+          "smote_logistic_regression",
+          "tuned_random_forest",
+          "weighted_logistic_regression"
+        ],
+        "numeric_metrics_compared": true
+      }
+    },
+    {
+      "id": 25,
+      "check": "Notebook executes successfully",
+      "status": "pass",
+      "evidence": {
+        "executed_code_cells": 8,
+        "chart_outputs": 10,
+        "kernel_python": "3.13.1",
+        "file_unchanged": true,
+        "warnings": [
+          "Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning."
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "check": "Prediction cache matches artifacts, data and fresh inference",
+      "status": "pass",
+      "evidence": {
+        "cache_key_sha256": "e385118c7470df32fcf621b892f5b9b30fa18938b6a432f468419dad2d27f98b",
+        "prediction_csv_sha256": "bc16fe62b2f2686bd80297da788a0cb00a7ae227c61a8e62833e4a6204cd5547",
+        "cached_prediction_rows": 256332,
+        "matched_fresh_scores": true,
+        "matched_fresh_labels": true
+      }
+    },
+    {
+      "id": 27,
+      "check": "Single and batch predictions agree",
+      "status": "pass",
+      "evidence": {
+        "actual_test_examples": 4,
+        "source_index_preserved": true,
+        "output_fields": [
+          "fraud_score",
+          "predicted_class",
+          "label"
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "check": "Trusted finalized model loads",
+      "status": "pass",
+      "evidence": {
+        "classifier": "RandomForestClassifier",
+        "artifact_sha256": "b1a87c2118310fa45c6e95da79026b0cf9ca448efffb9f53812c6c9085388b69"
+      }
+    },
+    {
+      "id": 29,
+      "check": "Feature schema and cutoff available in metadata",
+      "status": "pass",
+      "evidence": {
+        "expected_feature_count": 30,
+        "threshold": 0.3386318023100041
+      }
+    },
+    {
+      "id": 30,
+      "check": "Evaluation JSON supports dashboard use",
+      "status": "pass",
+      "evidence": {
+        "strict_json_serialization": true,
+        "models": [
+          "weighted_random_forest",
+          "logistic_regression",
+          "random_forest",
+          "smote_logistic_regression",
+          "tuned_random_forest",
+          "weighted_logistic_regression"
+        ],
+        "dashboard_inputs": [
+          "test_metrics.json",
+          "evaluation_metadata.json",
+          "evaluation_summary.json"
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "check": "Missing artifacts raise clear errors",
+      "status": "pass",
+      "evidence": "Finalized model files are missing. Run python -m src.train --finalize."
+    }
+  ],
+  "test_dataset": {
+    "source_csv_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "split_report_sha256": "768c05efef1971015bb5975edc08899c6163749382148272e505e539664db680",
+    "split_indices_sha256": "0c00231a5fcfd02ab528ceaf5597e30bc5316845687c86c88a4c65dc351870cc",
+    "test_bundle": "test.joblib",
+    "test_bundle_sha256": "12f413cbe2cf34d1799b4a7a21a776292b0cfc142266468eed48dd5fc16db08c",
+    "rows": 42722,
+    "fraud_rows": 74,
+    "genuine_rows": 42648,
+    "feature_order": [
+      "Time",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Amount"
+    ],
+    "source_row_id_overlap": 0,
+    "crossing_duplicate_groups": 0
+  },
+  "selected_model": "weighted_random_forest",
+  "selected_test_results": {
+    "model": "weighted_random_forest",
+    "artifact": "best_model.joblib",
+    "artifact_sha256": "b1a87c2118310fa45c6e95da79026b0cf9ca448efffb9f53812c6c9085388b69",
+    "threshold": 0.3386318023100041,
+    "threshold_source": "phase4_validation_optimized",
+    "selected": true,
+    "metrics": {
+      "accuracy": 0.9994616356912129,
+      "precision": 0.8311688311688312,
+      "recall": 0.8648648648648649,
+      "f1": 0.847682119205298,
+      "roc_auc": 0.9815974704304755,
+      "average_precision": 0.8784948773282242,
+      "confusion_matrix": [
+        [
+          42635,
+          13
+        ],
+        [
+          10,
+          64
+        ]
+      ],
+      "balanced_accuracy": 0.9322800220028695,
+      "specificity": 0.9996951791408741,
+      "f2": 0.8579088471849866,
+      "trapezoidal_pr_auc": 0.8781022501840837,
+      "matthews_correlation_coefficient": 0.8475804546119754,
+      "true_negatives": 42635,
+      "false_positives": 13,
+      "false_negatives": 10,
+      "true_positives": 64,
+      "false_positive_rate": 0.0003048208591258676,
+      "false_negative_rate": 0.13513513513513514,
+      "prediction_time_seconds": 0.234306899998046
+    },
+    "classification_report": {
+      "Genuine": {
+        "precision": 0.9997655059209755,
+        "recall": 0.9996951791408741,
+        "f1-score": 0.9997303412941273,
+        "support": 42648.0
+      },
+      "Fraud": {
+        "precision": 0.8311688311688312,
+        "recall": 0.8648648648648649,
+        "f1-score": 0.847682119205298,
+        "support": 74.0
+      },
+      "accuracy": 0.9994616356912129,
+      "macro avg": {
+        "precision": 0.9154671685449034,
+        "recall": 0.9322800220028695,
+        "f1-score": 0.9237062302497127,
+        "support": 42722.0
+      },
+      "weighted avg": {
+        "precision": 0.9994734747910737,
+        "recall": 0.9994616356912129,
+        "f1-score": 0.999466974213125,
+        "support": 42722.0
+      }
+    }
+  },
+  "pytest": {
+    "status": "pass",
+    "passed": 114,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 4,
+    "failed_tests": [],
+    "command": "python -B -m pytest -q -p no:cacheprovider --junitxml=<temporary evidence file>",
+    "terminal_summary": "114 passed, 4 warnings in 57.46s"
+  },
+  "warnings": [
+    {
+      "source": "notebook",
+      "message": "Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning."
+    },
+    {
+      "source": "notebook_kernel",
+      "message": "The local Jupyter kernel emitted a TCP transport startup warning during in-memory execution."
+    },
+    {
+      "source": "pytest",
+      "count": 4,
+      "message": "Existing Seaborn and Matplotlib deprecations in the Phase 3 chart test."
+    }
+  ],
+  "charts": [
+    {
+      "file": "outputs/evaluation/charts/01_best_model_confusion_matrix.png",
+      "dimensions": [
+        2280,
+        1536
+      ],
+      "dpi": 240.0,
+      "sha256": "c8926045a35265eea70f44e8ebf8ffdeb8d4602e70ba0df1ea1f63808756d22b"
+    },
+    {
+      "file": "outputs/evaluation/charts/02_normalized_confusion_matrix.png",
+      "dimensions": [
+        2280,
+        1536
+      ],
+      "dpi": 240.0,
+      "sha256": "f1bf3c2ddefe6e4ac3bf01a7af517494bf3b891322be541bb7f93abcd3083349"
+    },
+    {
+      "file": "outputs/evaluation/charts/03_model_comparison.png",
+      "dimensions": [
+        2760,
+        1440
+      ],
+      "dpi": 240.0,
+      "sha256": "487baf24bc220ab7692a36474028d9a79c9bcb3f93a2e01902cd3525a9f4f82d"
+    },
+    {
+      "file": "outputs/evaluation/charts/04_roc_curves.png",
+      "dimensions": [
+        3000,
+        1680
+      ],
+      "dpi": 240.0,
+      "sha256": "6cd9bfac66be31313305553edf3fb41f64bace4bd61bb3e31d16480611dc0f40"
+    },
+    {
+      "file": "outputs/evaluation/charts/05_precision_recall_curves.png",
+      "dimensions": [
+        3216,
+        1536
+      ],
+      "dpi": 240.0,
+      "sha256": "964e4c358d2f02a086294713af115c812bf687d7cef1c2012d8ec4e8a26397eb"
+    },
+    {
+      "file": "outputs/evaluation/charts/06_precision_recall_f1_comparison.png",
+      "dimensions": [
+        2880,
+        1540
+      ],
+      "dpi": 240.0,
+      "sha256": "df18ab7ba20fc99c7f981f3abd5ef34ce0276157132cd8280a676ab03f681e68"
+    },
+    {
+      "file": "outputs/evaluation/charts/07_false_positive_false_negative_comparison.png",
+      "dimensions": [
+        2880,
+        1540
+      ],
+      "dpi": 240.0,
+      "sha256": "686b01db8ba6d0239772a8202780f46b9274d63f744eb0668bc0a7acef0561fa"
+    },
+    {
+      "file": "outputs/evaluation/charts/08_average_precision_comparison.png",
+      "dimensions": [
+        2880,
+        1540
+      ],
+      "dpi": 240.0,
+      "sha256": "739515fef684560dca33f22ed86f11ae78fcc5faa3a8451cef261fda0b8977f5"
+    },
+    {
+      "file": "outputs/evaluation/charts/09_prediction_score_distribution.png",
+      "dimensions": [
+        2760,
+        1536
+      ],
+      "dpi": 240.0,
+      "sha256": "1afdd33cf86d38532f363dd13ee0c49b2e6d53ecb0bc1bd08e950563fcb77116"
+    },
+    {
+      "file": "outputs/evaluation/charts/10_fraud_detection_summary.png",
+      "dimensions": [
+        2760,
+        1536
+      ],
+      "dpi": 240.0,
+      "sha256": "733fa53b8a6df43ffa656b8cd424a5c73abb16f39a5252758a4dbf6115d4ecde"
+    }
+  ]
+}

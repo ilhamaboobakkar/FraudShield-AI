@@ -1,0 +1,298 @@
+{
+  "project": "FraudShield AI",
+  "phase": 6,
+  "step": 6,
+  "audit_date": "2026-11-25",
+  "environment": {
+    "os": "Windows",
+    "python": "3.13.1",
+    "streamlit": "1.67.0",
+    "browser": "Chrome in an isolated headless profile"
+  },
+  "commands": {
+    "startup": "python -m streamlit run app.py",
+    "audited_startup": "python -m streamlit run app.py --server.port 8507 --server.fileWatcherType none",
+    "suite": "python -m pytest -v"
+  },
+  "pages": [
+    "Dashboard",
+    "Single Transaction Prediction",
+    "Batch CSV Analysis",
+    "Data Analytics",
+    "Model Performance",
+    "About Project"
+  ],
+  "checks": [
+    {
+      "id": 1,
+      "name": "Streamlit starts",
+      "status": "passed",
+      "evidence": "Uvicorn listened on localhost and Chrome loaded the Dashboard."
+    },
+    {
+      "id": 2,
+      "name": "All six pages render",
+      "status": "passed",
+      "evidence": "AppTest exercised all six registered routes. Chrome loaded the routes and navigated via the sidebar."
+    },
+    {
+      "id": 3,
+      "name": "Dashboard uses actual dataset statistics",
+      "status": "passed",
+      "evidence": "The count cards and fraud percentage matched outputs/eda/eda_statistics.json."
+    },
+    {
+      "id": 4,
+      "name": "Model metrics match the Phase 5 report",
+      "status": "passed",
+      "evidence": "Dashboard plot values, selected-model precision–recall summaries, and the confusion matrix matched test_metrics.json."
+    },
+    {
+      "id": 5,
+      "name": "Trusted saved model loads",
+      "status": "passed",
+      "evidence": "The saved pipeline and metadata loaded with matching SHA-256, model parameters, class order and feature schema."
+    },
+    {
+      "id": 6,
+      "name": "Single prediction works",
+      "status": "passed",
+      "evidence": "AppTest and Chrome submitted the actual training examples to the local fitted pipeline."
+    },
+    {
+      "id": 7,
+      "name": "Genuine example loads",
+      "status": "passed",
+      "evidence": "AppTest verified all feature values and the training source. Chrome displayed Likely Legitimate."
+    },
+    {
+      "id": 8,
+      "name": "Fraud example loads",
+      "status": "passed",
+      "evidence": "AppTest verified all feature values and the training source. Chrome displayed Potential Fraud."
+    },
+    {
+      "id": 9,
+      "name": "Near-cutoff example loads",
+      "status": "passed",
+      "evidence": "AppTest verified the exact feature values and a score within 0.02 of the frozen cutoff."
+    },
+    {
+      "id": 10,
+      "name": "All 30 features pass in order",
+      "status": "passed",
+      "evidence": "Spies verified the names and values at the predictor boundary for the single and batch paths."
+    },
+    {
+      "id": 11,
+      "name": "Predictions use the saved cutoff",
+      "status": "passed",
+      "evidence": "The score-to-class decision and downloaded thresholds matched model_metadata.json."
+    },
+    {
+      "id": 12,
+      "name": "Invalid single inputs are rejected",
+      "status": "passed",
+      "evidence": "Blank fields, negative Time, and NaN Amount produced explicit errors and no result."
+    },
+    {
+      "id": 13,
+      "name": "Batch prediction works",
+      "status": "passed",
+      "evidence": "Chrome uploaded and scored three bundled demo rows. AppTest verified one vectorized prediction using the fitted pipeline."
+    },
+    {
+      "id": 14,
+      "name": "Missing CSV columns are rejected",
+      "status": "passed",
+      "evidence": "AppTest uploaded a file without V28 and verified the error and absence of a result."
+    },
+    {
+      "id": 15,
+      "name": "Empty and malformed CSV files are handled",
+      "status": "passed",
+      "evidence": "AppTest verified both errors and the absence of a prediction result."
+    },
+    {
+      "id": 16,
+      "name": "Results persist across reruns",
+      "status": "passed",
+      "evidence": "Single results survived a rerun and batch results survived a filter change without rescoring."
+    },
+    {
+      "id": 17,
+      "name": "All download controls work",
+      "status": "passed",
+      "evidence": "Chrome clicked all nine download controls and received their files in an isolated download directory."
+    },
+    {
+      "id": 18,
+      "name": "Download results match predictions and artifacts",
+      "status": "passed",
+      "evidence": "CSV rows and cutoff values matched the actual predictions. Phase 5 files and the selected PNGs matched their saved bytes."
+    },
+    {
+      "id": 19,
+      "name": "EDA charts display",
+      "status": "passed",
+      "evidence": "Chrome rendered the overview plots, Pearson heatmap and saved amount, time, and outlier figures. AppTest verified the PCA section."
+    },
+    {
+      "id": 20,
+      "name": "Model performance charts display",
+      "status": "passed",
+      "evidence": "Chrome verified the confusion matrix annotations, both curves, comparison charts and feature importance. AppTest matched matrix counts to Phase 5."
+    },
+    {
+      "id": 21,
+      "name": "About Project displays",
+      "status": "passed",
+      "evidence": "AppTest and Chrome verified the academic scope, demo guide, project title, and Kaggle reference."
+    },
+    {
+      "id": 22,
+      "name": "Missing artifacts produce clear messages",
+      "status": "passed",
+      "evidence": "Missing model files, EDA and Phase 5 reports, and chart paths were simulated without changing project artifacts."
+    },
+    {
+      "id": 23,
+      "name": "Predictions and metrics are sourced from actual artifacts",
+      "status": "passed",
+      "evidence": "The exercised predictions used the fitted pipeline and the displayed statistical values matched the saved reports."
+    },
+    {
+      "id": 24,
+      "name": "Startup and inference reuse the fitted model",
+      "status": "passed",
+      "evidence": "Startup and single inference passed with fit blocked. Batch tests verified prediction-only calls. Saved model and evaluation hashes matched."
+    },
+    {
+      "id": 25,
+      "name": "Model caching and invalidation work",
+      "status": "passed",
+      "evidence": "Repeated calls reused one predictor. Changing a temporary artifact invalidated the cache and triggered checksum rejection."
+    },
+    {
+      "id": 26,
+      "name": "CSV upload stays local",
+      "status": "passed",
+      "evidence": "Chrome observed the file upload as a PUT to 127.0.0.1. No external origins were observed in the browser trace. AppTest also passed with non-loopback connections blocked."
+    },
+    {
+      "id": 27,
+      "name": "Desktop, tablet and mobile widths checked",
+      "status": "passed",
+      "evidence": "All six landing views were rendered in Chrome at 1440, 834, and 390 px without page-level horizontal overflow."
+    }
+  ],
+  "source_values": {
+    "original_dataset": {
+      "transactions": 284807,
+      "genuine": 284315,
+      "fraud": 492
+    },
+    "evaluation": {
+      "model": "weighted_random_forest",
+      "cutoff": 0.3386318023100041,
+      "held_out_rows": 42722,
+      "fraud_rows": 74,
+      "confusion_matrix": [
+        [
+          42635,
+          13
+        ],
+        [
+          10,
+          64
+        ]
+      ],
+      "average_precision": 0.8784948773282242,
+      "trapezoidal_pr_auc": 0.8781022501840837
+    }
+  },
+  "browser": {
+    "audited_url": "http://127.0.0.1:8507/",
+    "responsive_widths_px": [
+      1440,
+      834,
+      390
+    ],
+    "page_width_combinations_passed": 18,
+    "page_horizontal_overflow_detected": false,
+    "downloads_checked": 9,
+    "browser_exceptions": 0,
+    "upload": {
+      "request_method": "PUT",
+      "destination": "127.0.0.1:8507",
+      "external_origins_observed": []
+    }
+  },
+  "artifact_integrity": {
+    "before_and_after_sha256_match": true,
+    "sha256": {
+      "models/best_model.joblib": "b1a87c2118310fa45c6e95da79026b0cf9ca448efffb9f53812c6c9085388b69",
+      "models/model_metadata.json": "e97c092209261493fc46490bf458a48caa604dfa372df43155a65d3a095e2da0",
+      "outputs/evaluation/test_metrics.json": "19ab478c85c6677bdc89fac33892b12597c287c5acf65ac17d72d0d5a6cba5bc",
+      "outputs/evaluation/phase5_validation_report.json": "441695468223eb810020ee7b0931b67838e035a916b8ff6961962b8a722d73ba"
+    }
+  },
+  "screenshots": [
+    {
+      "file": "screenshots/01_dashboard.png",
+      "width": 1440,
+      "height": 1000,
+      "source": "Chrome capture of the running application"
+    },
+    {
+      "file": "screenshots/02_genuine_prediction.png",
+      "width": 1440,
+      "height": 1000,
+      "source": "Chrome capture of the running application"
+    },
+    {
+      "file": "screenshots/03_fraud_prediction.png",
+      "width": 1440,
+      "height": 1000,
+      "source": "Chrome capture of the running application"
+    },
+    {
+      "file": "screenshots/04_batch_csv_results.png",
+      "width": 1440,
+      "height": 1000,
+      "source": "Chrome capture of the running application"
+    },
+    {
+      "file": "screenshots/05_data_analytics.png",
+      "width": 1440,
+      "height": 1000,
+      "source": "Chrome capture of the running application"
+    },
+    {
+      "file": "screenshots/06_model_performance.png",
+      "width": 1440,
+      "height": 1320,
+      "source": "Chrome capture of the running application"
+    },
+    {
+      "file": "screenshots/07_about_project.png",
+      "width": 1440,
+      "height": 1000,
+      "source": "Chrome capture of the running application"
+    }
+  ],
+  "resolved_issues": [
+    "Confusion-matrix cells previously showed their abbreviations followed by a dash. Explicit labels now display the actual TN, FP, FN and TP counts. Chrome confirmed all four values."
+  ],
+  "remaining_issues": [
+    "The existing EDA test emits four Matplotlib and Seaborn deprecation warnings. The test and the application chart views passed."
+  ],
+  "demonstration_ready": true,
+  "pytest": {
+    "passed": 155,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 4,
+    "seconds": 136.09
+  }
+}

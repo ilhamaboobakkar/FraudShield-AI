@@ -1,0 +1,188 @@
+{
+  "status": "completed",
+  "model": "random_forest",
+  "profile": "fast",
+  "jobs": 2,
+  "random_state": 42,
+  "feature_columns": [
+    "Time",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "target_column": "Class",
+  "parameters": {
+    "random_forest": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 12,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 2,
+      "min_samples_split": 5,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 50,
+      "n_jobs": 2,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "weighted_random_forest": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": "balanced_subsample",
+      "criterion": "gini",
+      "max_depth": 12,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 2,
+      "min_samples_split": 5,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 50,
+      "n_jobs": 2,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "scikit_learn_version": "1.7.2",
+  "data": {
+    "source_file": "creditcard.csv",
+    "source_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "split_report_sha256": "768c05efef1971015bb5975edc08899c6163749382148272e505e539664db680",
+    "indices_sha256": "0c00231a5fcfd02ab528ceaf5597e30bc5316845687c86c88a4c65dc351870cc",
+    "bundles": {
+      "train": {
+        "file": "train.joblib",
+        "sha256": "f9de79b6675dcc15846d2ff4de91aa619693dd4aecfe8ead8b7f86fe3bf36d85",
+        "rows": 199364,
+        "genuine_rows": 199020,
+        "fraud_rows": 344
+      },
+      "validation": {
+        "file": "validation.joblib",
+        "sha256": "dd9f709dc0a3b91ab92007e6f784bf7a4756676be50dfca9af6ab7bcd996a72f",
+        "rows": 42721,
+        "genuine_rows": 42647,
+        "fraud_rows": 74
+      }
+    }
+  },
+  "timing_seconds": {
+    "data_verification": 4.292009100001451,
+    "experiments": 80.07784919999904
+  },
+  "evaluation_split": "validation",
+  "threshold": 0.5,
+  "decision_rule": "Predict Class 1 when its probability is greater than or equal to the threshold.",
+  "confusion_matrix_labels": [
+    0,
+    1
+  ],
+  "models": {
+    "random_forest": {
+      "artifact": "random_forest.joblib",
+      "training_time_seconds": 44.431712500001595,
+      "validation_metrics": {
+        "accuracy": 0.9994616230893472,
+        "precision": 1.0,
+        "recall": 0.6891891891891891,
+        "f1": 0.816,
+        "roc_auc": 0.945260875103537,
+        "average_precision": 0.7586121723304754,
+        "confusion_matrix": [
+          [
+            42647,
+            0
+          ],
+          [
+            23,
+            51
+          ]
+        ]
+      },
+      "artifact_sha256": "de2c1fc8f04376b2b21cffaa28383d3a8ed3131dd42d8257f26a9e50bf0a449e"
+    },
+    "weighted_random_forest": {
+      "artifact": "weighted_random_forest.joblib",
+      "training_time_seconds": 35.13538260000132,
+      "validation_metrics": {
+        "accuracy": 0.9994616230893472,
+        "precision": 0.9636363636363636,
+        "recall": 0.7162162162162162,
+        "f1": 0.8217054263565892,
+        "roc_auc": 0.922218000822592,
+        "average_precision": 0.7930311154143457,
+        "confusion_matrix": [
+          [
+            42645,
+            2
+          ],
+          [
+            21,
+            53
+          ]
+        ]
+      },
+      "artifact_sha256": "b1a87c2118310fa45c6e95da79026b0cf9ca448efffb9f53812c6c9085388b69"
+    }
+  },
+  "validation_scores": {
+    "file": "random_forest_validation_scores.npz",
+    "rows": 42721,
+    "source_row_id_array": "source_row_id",
+    "true_label_array": "y_true",
+    "fraud_probability_arrays": [
+      "random_forest",
+      "weighted_random_forest"
+    ],
+    "sha256": "b034e254717f7133ce5b5c7c8f78cf26c12026c220e7085b9bbdb1baf9cba834"
+  },
+  "feature_importance": {
+    "method": "Normalized mean decrease in impurity from the fitted training trees.",
+    "csv": {
+      "file": "random_forest_feature_importance.csv",
+      "sha256": "e839e2d4e1b0a21a48d055c3c8a7ac52e024a99e5700351aab523ed96bc83918"
+    },
+    "chart": {
+      "file": "random_forest_feature_importance.png",
+      "sha256": "7532bfcf6915e7865a36eed3be6c7a338b7569d16b3bebf6c42315861c8cca7e"
+    }
+  }
+}

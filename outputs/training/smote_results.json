@@ -1,0 +1,221 @@
+{
+  "status": "completed",
+  "model": "smote",
+  "profile": "fast",
+  "jobs": 1,
+  "random_state": 42,
+  "feature_columns": [
+    "Time",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "target_column": "Class",
+  "parameters": {
+    "smote_logistic_regression": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 1000,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "scikit_learn_version": "1.7.2",
+  "data": {
+    "source_file": "creditcard.csv",
+    "source_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "split_report_sha256": "768c05efef1971015bb5975edc08899c6163749382148272e505e539664db680",
+    "indices_sha256": "0c00231a5fcfd02ab528ceaf5597e30bc5316845687c86c88a4c65dc351870cc",
+    "bundles": {
+      "train": {
+        "file": "train.joblib",
+        "sha256": "f9de79b6675dcc15846d2ff4de91aa619693dd4aecfe8ead8b7f86fe3bf36d85",
+        "rows": 199364,
+        "genuine_rows": 199020,
+        "fraud_rows": 344
+      },
+      "validation": {
+        "file": "validation.joblib",
+        "sha256": "dd9f709dc0a3b91ab92007e6f784bf7a4756676be50dfca9af6ab7bcd996a72f",
+        "rows": 42721,
+        "genuine_rows": 42647,
+        "fraud_rows": 74
+      }
+    }
+  },
+  "timing_seconds": {
+    "data_verification": 4.405859199996485,
+    "experiments": 1.6937037999996392
+  },
+  "smote_parameters": {
+    "k_neighbors": 5,
+    "random_state": 42,
+    "sampling_strategy": 0.1
+  },
+  "imbalanced_learn_version": "0.14.2",
+  "evaluation_split": "validation",
+  "threshold": 0.5,
+  "decision_rule": "Predict Class 1 when its probability is greater than or equal to the threshold.",
+  "confusion_matrix_labels": [
+    0,
+    1
+  ],
+  "models": {
+    "smote_logistic_regression": {
+      "artifact": "smote_logistic_regression.joblib",
+      "training_time_seconds": 1.6098988999983703,
+      "validation_metrics": {
+        "accuracy": 0.9978230846656211,
+        "precision": 0.4263565891472868,
+        "recall": 0.7432432432432432,
+        "f1": 0.541871921182266,
+        "roc_auc": 0.9492081126076481,
+        "average_precision": 0.6835939802951246,
+        "confusion_matrix": [
+          [
+            42573,
+            74
+          ],
+          [
+            19,
+            55
+          ]
+        ]
+      },
+      "n_iter": [
+        40
+      ],
+      "convergence_warnings": [],
+      "resampling": {
+        "split": "train",
+        "before": {
+          "genuine": 199020,
+          "fraud": 344
+        },
+        "after": {
+          "genuine": 199020,
+          "fraud": 19902
+        },
+        "synthetic_rows": 19558,
+        "sampling_strategy": 0.1,
+        "sampling_strategy_meaning": "Target minority-to-majority count ratio after resampling. A value of 0.1 targets one minority row per ten majority rows, subject to integer rounding.",
+        "minority_to_majority_ratio_before": 0.0017284695005527083,
+        "minority_to_majority_ratio_after": 0.1,
+        "configured_k_neighbors": 5,
+        "effective_k_neighbors": 5,
+        "status": "applied"
+      },
+      "artifact_sha256": "767af12497473934a249f38c9fc47e1ab46665e0ad1beb5d4271279c0e265343"
+    }
+  },
+  "validation_scores": {
+    "file": "smote_validation_scores.npz",
+    "rows": 42721,
+    "source_row_id_array": "source_row_id",
+    "true_label_array": "y_true",
+    "fraud_probability_arrays": [
+      "smote_logistic_regression"
+    ],
+    "sha256": "792e358d7c2a17b1a3efa12985cbe4e6c683a35642aaef6f1ac356d13d85d891"
+  },
+  "validation_comparison": {
+    "reference_report": "logistic_regression_results.json",
+    "reference_report_sha256": "f8083d21aba1d4876570b496a9185e1f7f77b68ab5595961e8806e65d1302ea6",
+    "metrics": {
+      "logistic_regression": {
+        "accuracy": 0.9990636923292994,
+        "precision": 0.8863636363636364,
+        "recall": 0.527027027027027,
+        "f1": 0.6610169491525424,
+        "roc_auc": 0.9649495322696251,
+        "average_precision": 0.6864422136724478,
+        "confusion_matrix": [
+          [
+            42642,
+            5
+          ],
+          [
+            35,
+            39
+          ]
+        ]
+      },
+      "weighted_logistic_regression": {
+        "accuracy": 0.9789564851010042,
+        "precision": 0.06806282722513089,
+        "recall": 0.8783783783783784,
+        "f1": 0.12633624878522837,
+        "roc_auc": 0.9395969996305308,
+        "average_precision": 0.6812135494174896,
+        "confusion_matrix": [
+          [
+            41757,
+            890
+          ],
+          [
+            9,
+            65
+          ]
+        ]
+      },
+      "smote_logistic_regression": {
+        "accuracy": 0.9978230846656211,
+        "precision": 0.4263565891472868,
+        "recall": 0.7432432432432432,
+        "f1": 0.541871921182266,
+        "roc_auc": 0.9492081126076481,
+        "average_precision": 0.6835939802951246,
+        "confusion_matrix": [
+          [
+            42573,
+            74
+          ],
+          [
+            19,
+            55
+          ]
+        ]
+      }
+    }
+  },
+  "class_balance_chart": {
+    "file": "class_balance_comparison.png",
+    "sha256": "f4888bb2cc0891ecaaf6e8542a78fb5aad63f9d0469f9463333bc316e0c93ae9"
+  }
+}

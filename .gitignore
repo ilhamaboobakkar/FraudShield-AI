@@ -1,0 +1,72 @@
+# Local Python environments and caches
+.venv/
+.venv311/
+.venv-repro/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local IDE and OS state
+.idea/
+.vs/
+.vscode/.cache/
+.vscode/.ropeproject/
+.antigravity/cache/
+.cache/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+**/.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+
+# Local temporary files and logs
+*.tmp
+*.temp
+*.log
+*.part
+tmp/
+/outputs/training/tmp*
+/outputs/training/.tuning_checkpoint_*.joblib
+
+# Private datasets, row-level predictions, and model binaries
+/data/*
+!/data/.gitkeep
+/creditcard.csv
+/uploads/
+/private_uploads/
+/private/
+/outputs/uploads/
+/outputs/private/
+fraudshield-prediction*.csv
+fraudshield-flagged*.csv
+/assets/demo_transactions.json
+/notebooks/eda.ipynb
+/outputs/eda/charts/10_amount_vs_time_scatter.html
+/outputs/evaluation/test_predictions.csv
+/outputs/training/*_validation_scores.npz
+models/**/*.joblib
+models/**/*.pkl
+models/**/*.pickle
+models/**/*.onnx
+models/**/*.skops
+models/**/*.sav
+
+# Local submission packages
+*.[zZ][iI][pP]
+/submission/
+/outputs/submission/

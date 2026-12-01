@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "model_name": "weighted_random_forest",
+  "algorithm": "RandomForestClassifier",
+  "model_version": "1.0.0+b1a87c211831",
+  "training_timestamp_utc": "2026-11-24T08:36:42.520368+00:00",
+  "training_timestamp_source": "Source artifact last modification time, used as a proxy for the unrecorded fit timestamp.",
+  "packaged_at_utc": "2026-11-24T08:39:06.858255+00:00",
+  "feature_names": [
+    "Time",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "expected_feature_count": 30,
+  "class_label_mapping": {
+    "0": "Genuine",
+    "1": "Fraud"
+  },
+  "score_definition": "Uncalibrated model-estimated Class 1 score for review.",
+  "classification_threshold": 0.3386318023100041,
+  "decision_rule": "Flag for review when score >= threshold.",
+  "validation_metrics": {
+    "default": {
+      "accuracy": 0.9994616230893472,
+      "precision": 0.9636363636363636,
+      "recall": 0.7162162162162162,
+      "f1": 0.8217054263565892,
+      "roc_auc": 0.922218000822592,
+      "average_precision": 0.7930311154143457,
+      "confusion_matrix": [
+        [
+          42645,
+          2
+        ],
+        [
+          21,
+          53
+        ]
+      ],
+      "predicted_fraud": 55,
+      "f2": 0.7549857549857549,
+      "threshold": 0.5
+    },
+    "optimized": {
+      "accuracy": 0.9994850307811147,
+      "precision": 0.9333333333333333,
+      "recall": 0.7567567567567568,
+      "f1": 0.835820895522388,
+      "roc_auc": 0.922218000822592,
+      "average_precision": 0.7930311154143457,
+      "confusion_matrix": [
+        [
+          42643,
+          4
+        ],
+        [
+          18,
+          56
+        ]
+      ],
+      "predicted_fraud": 60,
+      "f2": 0.7865168539325843,
+      "threshold": 0.3386318023100041
+    }
+  },
+  "evaluation_split": "validation",
+  "training_dataset_fingerprint": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "training_split_fingerprint": "f9de79b6675dcc15846d2ff4de91aa619693dd4aecfe8ead8b7f86fe3bf36d85",
+  "training_sample_counts": {
+    "rows": 199364,
+    "genuine": 199020,
+    "fraud": 344
+  },
+  "preprocessing": {
+    "fit_partition": "training",
+    "transformer": "ColumnTransformer",
+    "groups": [
+      {
+        "name": "time",
+        "features": [
+          "Time"
+        ],
+        "steps": [
+          {
+            "type": "SimpleImputer",
+            "parameters": {
+              "add_indicator": false,
+              "copy": true,
+              "fill_value": null,
+              "keep_empty_features": false,
+              "missing_values": "NaN",
+              "strategy": "median"
+            }
+          },
+          {
+            "type": "StandardScaler",
+            "parameters": {
+              "copy": true,
+              "with_mean": true,
+              "with_std": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "pca",
+        "features": [
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6",
+          "V7",
+          "V8",
+          "V9",
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14",
+          "V15",
+          "V16",
+          "V17",
+          "V18",
+          "V19",
+          "V20",
+          "V21",
+          "V22",
+          "V23",
+          "V24",
+          "V25",
+          "V26",
+          "V27",
+          "V28"
+        ],
+        "steps": [
+          {
+            "type": "SimpleImputer",
+            "parameters": {
+              "add_indicator": false,
+              "copy": true,
+              "fill_value": null,
+              "keep_empty_features": false,
+              "missing_values": "NaN",
+              "strategy": "median"
+            }
+          }
+        ]
+      },
+      {
+        "name": "amount",
+        "features": [
+          "Amount"
+        ],
+        "steps": [
+          {
+            "type": "SimpleImputer",
+            "parameters": {
+              "add_indicator": false,
+              "copy": true,
+              "fill_value": null,
+              "keep_empty_features": false,
+              "missing_values": "NaN",
+              "strategy": "median"
+            }
+          },
+          {
+            "type": "StandardScaler",
+            "parameters": {
+              "copy": true,
+              "with_mean": true,
+              "with_std": true
+            }
+          }
+        ]
+      }
+    ],
+    "output_feature_order": [
+      "Time",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Amount"
+    ]
+  },
+  "imbalance_strategy": {
+    "class_weight": "balanced_subsample",
+    "smote": false
+  },
+  "hyperparameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 12,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 5,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 50,
+    "n_jobs": 2,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "random_seed": 42,
+  "versions": {
+    "python": "3.13.1",
+    "numpy": "2.5.5",
+    "pandas": "2.2.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.7.2",
+    "imbalanced-learn": "0.14.2",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "versions_source": "Environment that loaded and verified the saved model during finalization.",
+  "training_duration_seconds": 35.13538260000132,
+  "source_artifact": "weighted_random_forest.joblib",
+  "source_report": "random_forest_results.json",
+  "artifact": "best_model.joblib",
+  "artifact_sha256": "b1a87c2118310fa45c6e95da79026b0cf9ca448efffb9f53812c6c9085388b69"
+}

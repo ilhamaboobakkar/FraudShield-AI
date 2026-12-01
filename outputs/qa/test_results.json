@@ -1,0 +1,386 @@
+{
+  "project": "FraudShield AI",
+  "phase": 7,
+  "step": 1,
+  "run_date": "2026-11-25",
+  "status": "passed",
+  "environment": {
+    "os": "Windows",
+    "python": "3.13.1",
+    "streamlit": "1.67.0",
+    "browser": "Chrome, isolated headless profile"
+  },
+  "commands": {
+    "focused": "python -m pytest -v -x tests/test_end_to_end.py",
+    "full": "python -m pytest -v",
+    "browser_server": "python -m streamlit run app.py --server.port 8508 --server.fileWatcherType none"
+  },
+  "pytest": {
+    "interpreter": ".venv/Scripts/python.exe",
+    "exit_code": 0,
+    "focused": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 17.31
+    },
+    "full": {
+      "passed": 167,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 4,
+      "seconds": 77.23
+    },
+    "new_test_file": "tests/test_end_to_end.py"
+  },
+  "pages": [
+    "Dashboard",
+    "Single Transaction Prediction",
+    "Batch CSV Analysis",
+    "Data Analytics",
+    "Model Performance",
+    "About Project"
+  ],
+  "coverage": [
+    {
+      "area": "Single form and saved predictor",
+      "status": "passed",
+      "evidence": "All three training examples rendered all 30 values. Their real Chrome CSV exports preserved the exact feature order, scores, decisions, and frozen cutoff. AppTest checked invalid fields, discarded unsent edits when switching examples, and retained submitted form values across a rerun."
+    },
+    {
+      "area": "Batch CSV",
+      "status": "passed",
+      "evidence": "Chrome checked one-row and three-row CSV files, optional Class, ignored extra columns, invalid input rejection, and both result downloads. AppTest checked invalid Class labels, the row cap, clearing stale predictions on replacement, and filter reruns."
+    },
+    {
+      "area": "Model integrity",
+      "status": "passed",
+      "evidence": "The artifact checksum matched metadata and Phase 5. Class 1 mapped to Fraud. Pipeline feature order and scores matched src/predict.py and the UI. Startup and inference tests blocked fitting, while direct predictions used the frozen cutoff."
+    },
+    {
+      "area": "Navigation, charts, and downloads",
+      "status": "passed",
+      "evidence": "Chrome visited all six pages and exercised the EDA and model performance chart tabs. All nine distinct download controls returned files and content was checked against predictions or saved artifacts."
+    },
+    {
+      "area": "Responsive layout and states",
+      "status": "passed",
+      "evidence": "Chrome checked six landing views at each of three widths and both prediction result views at 390 px. Tests verified empty and error messages, with no page-level horizontal overflow in the measured views."
+    }
+  ],
+  "single_predictions": {
+    "feature_count": 30,
+    "threshold": 0.3386318023100041,
+    "chrome_downloads": [
+      {
+        "sample": "genuine",
+        "score": 0,
+        "predicted_class": 0
+      },
+      {
+        "sample": "fraud",
+        "score": 0.9998541016496436,
+        "predicted_class": 1
+      },
+      {
+        "sample": "near_threshold",
+        "score": 0.3352347983855013,
+        "predicted_class": 0
+      }
+    ]
+  },
+  "batch": {
+    "single_unlabeled_input_rows": 1,
+    "single_unlabeled_output_rows": 1,
+    "single_unlabeled_flagged_rows": 0,
+    "multi_labeled_input_rows": 3,
+    "multi_labeled_output_rows": 3,
+    "multi_labeled_flagged_rows": 1,
+    "rejected_in_chrome": [
+      "empty CSV",
+      "malformed CSV",
+      "missing Amount",
+      "duplicate V1 header",
+      "nonnumeric V1",
+      "NaN V1",
+      "infinite V1",
+      "file over 50 MiB"
+    ],
+    "oversized_browser_fixture_bytes": 52428801,
+    "app_test_additional_rejections": [
+      "invalid Class",
+      "50,001 rows",
+      "file over configured AppTest byte limit"
+    ]
+  },
+  "browser": {
+    "exit_code": 0,
+    "url": "http://127.0.0.1:8508/",
+    "distinct_download_controls_passed": 9,
+    "widths_px": [
+      1440,
+      834,
+      390
+    ],
+    "layout_checks_passed": 20,
+    "horizontal_page_overflow_detected": false,
+    "measurements": [
+      {
+        "width_px": 390,
+        "view": "single prediction result",
+        "document_scroll_width_px": 390,
+        "main_client_width_px": 380,
+        "main_scroll_width_px": 380
+      },
+      {
+        "width_px": 390,
+        "view": "batch prediction result",
+        "document_scroll_width_px": 390,
+        "main_client_width_px": 380,
+        "main_scroll_width_px": 380
+      },
+      {
+        "width_px": 1440,
+        "view": "dashboard",
+        "document_scroll_width_px": 1440,
+        "main_client_width_px": 1130,
+        "main_scroll_width_px": 1130
+      },
+      {
+        "width_px": 1440,
+        "view": "single-transaction",
+        "document_scroll_width_px": 1440,
+        "main_client_width_px": 1140,
+        "main_scroll_width_px": 1140
+      },
+      {
+        "width_px": 1440,
+        "view": "batch-csv",
+        "document_scroll_width_px": 1440,
+        "main_client_width_px": 1140,
+        "main_scroll_width_px": 1140
+      },
+      {
+        "width_px": 1440,
+        "view": "data-analytics",
+        "document_scroll_width_px": 1440,
+        "main_client_width_px": 1130,
+        "main_scroll_width_px": 1130
+      },
+      {
+        "width_px": 1440,
+        "view": "model-performance",
+        "document_scroll_width_px": 1440,
+        "main_client_width_px": 1130,
+        "main_scroll_width_px": 1130
+      },
+      {
+        "width_px": 1440,
+        "view": "about",
+        "document_scroll_width_px": 1440,
+        "main_client_width_px": 1130,
+        "main_scroll_width_px": 1130
+      },
+      {
+        "width_px": 834,
+        "view": "dashboard",
+        "document_scroll_width_px": 834,
+        "main_client_width_px": 524,
+        "main_scroll_width_px": 524
+      },
+      {
+        "width_px": 834,
+        "view": "single-transaction",
+        "document_scroll_width_px": 834,
+        "main_client_width_px": 534,
+        "main_scroll_width_px": 534
+      },
+      {
+        "width_px": 834,
+        "view": "batch-csv",
+        "document_scroll_width_px": 834,
+        "main_client_width_px": 524,
+        "main_scroll_width_px": 524
+      },
+      {
+        "width_px": 834,
+        "view": "data-analytics",
+        "document_scroll_width_px": 834,
+        "main_client_width_px": 524,
+        "main_scroll_width_px": 524
+      },
+      {
+        "width_px": 834,
+        "view": "model-performance",
+        "document_scroll_width_px": 834,
+        "main_client_width_px": 524,
+        "main_scroll_width_px": 524
+      },
+      {
+        "width_px": 834,
+        "view": "about",
+        "document_scroll_width_px": 834,
+        "main_client_width_px": 524,
+        "main_scroll_width_px": 524
+      },
+      {
+        "width_px": 390,
+        "view": "dashboard",
+        "document_scroll_width_px": 390,
+        "main_client_width_px": 380,
+        "main_scroll_width_px": 380
+      },
+      {
+        "width_px": 390,
+        "view": "single-transaction",
+        "document_scroll_width_px": 390,
+        "main_client_width_px": 380,
+        "main_scroll_width_px": 380
+      },
+      {
+        "width_px": 390,
+        "view": "batch-csv",
+        "document_scroll_width_px": 390,
+        "main_client_width_px": 380,
+        "main_scroll_width_px": 380
+      },
+      {
+        "width_px": 390,
+        "view": "data-analytics",
+        "document_scroll_width_px": 390,
+        "main_client_width_px": 380,
+        "main_scroll_width_px": 380
+      },
+      {
+        "width_px": 390,
+        "view": "model-performance",
+        "document_scroll_width_px": 390,
+        "main_client_width_px": 380,
+        "main_scroll_width_px": 380
+      },
+      {
+        "width_px": 390,
+        "view": "about",
+        "document_scroll_width_px": 390,
+        "main_client_width_px": 380,
+        "main_scroll_width_px": 380
+      }
+    ],
+    "observed_network": {
+      "external_origins": [],
+      "put_requests": 9,
+      "browser_exceptions": []
+    }
+  },
+  "artifact_integrity": {
+    "protected_file_count": 23,
+    "sha256_before_and_after_match": true,
+    "checked_files": [
+      {
+        "path": "outputs/evaluation/classification_report.csv",
+        "sha256": "9c89f26870a838d775f8da4b89d2ca32946e8d252ba78eadd3b3f720f8f85fad"
+      },
+      {
+        "path": "outputs/evaluation/confusion_matrix.csv",
+        "sha256": "63f8592093caba33d50406b707765a0af99c539cdb49ca752366c9e36efe57e7"
+      },
+      {
+        "path": "outputs/evaluation/evaluation_metadata.json",
+        "sha256": "ab10dfccb8cbec754f63ab53e9173b7bf089384b59c0ddb0fa5b2d3ebb4ec60e"
+      },
+      {
+        "path": "outputs/evaluation/evaluation_report.md",
+        "sha256": "d267a335d8a96c7be2cbf1afc3632ef298bf032f75dc179d8e22e8c6df5149de"
+      },
+      {
+        "path": "outputs/evaluation/evaluation_summary.json",
+        "sha256": "3ec9f87c6df81fe80c6dd2c1045fdadf39246e83e88ebfecc93b40b7dbc5f961"
+      },
+      {
+        "path": "outputs/evaluation/model_comparison.csv",
+        "sha256": "ada3ddd9d7f9f5cbd7b35599fcecfb6dda4e30a18ba2b5b2071cc0398a23d3f3"
+      },
+      {
+        "path": "outputs/evaluation/phase5_validation_report.json",
+        "sha256": "441695468223eb810020ee7b0931b67838e035a916b8ff6961962b8a722d73ba"
+      },
+      {
+        "path": "outputs/evaluation/presentation_summary.md",
+        "sha256": "15e1514ee253b535490433e50048c34a131a1af0681f27ddf31abd6538c2d951"
+      },
+      {
+        "path": "outputs/evaluation/test_metrics.json",
+        "sha256": "19ab478c85c6677bdc89fac33892b12597c287c5acf65ac17d72d0d5a6cba5bc"
+      },
+      {
+        "path": "outputs/evaluation/test_predictions.csv",
+        "sha256": "bc16fe62b2f2686bd80297da788a0cb00a7ae227c61a8e62833e4a6204cd5547"
+      },
+      {
+        "path": "outputs/evaluation/charts/01_best_model_confusion_matrix.png",
+        "sha256": "c8926045a35265eea70f44e8ebf8ffdeb8d4602e70ba0df1ea1f63808756d22b"
+      },
+      {
+        "path": "outputs/evaluation/charts/02_normalized_confusion_matrix.png",
+        "sha256": "f1bf3c2ddefe6e4ac3bf01a7af517494bf3b891322be541bb7f93abcd3083349"
+      },
+      {
+        "path": "outputs/evaluation/charts/03_model_comparison.png",
+        "sha256": "487baf24bc220ab7692a36474028d9a79c9bcb3f93a2e01902cd3525a9f4f82d"
+      },
+      {
+        "path": "outputs/evaluation/charts/04_roc_curves.png",
+        "sha256": "6cd9bfac66be31313305553edf3fb41f64bace4bd61bb3e31d16480611dc0f40"
+      },
+      {
+        "path": "outputs/evaluation/charts/05_precision_recall_curves.png",
+        "sha256": "964e4c358d2f02a086294713af115c812bf687d7cef1c2012d8ec4e8a26397eb"
+      },
+      {
+        "path": "outputs/evaluation/charts/06_precision_recall_f1_comparison.png",
+        "sha256": "df18ab7ba20fc99c7f981f3abd5ef34ce0276157132cd8280a676ab03f681e68"
+      },
+      {
+        "path": "outputs/evaluation/charts/07_false_positive_false_negative_comparison.png",
+        "sha256": "686b01db8ba6d0239772a8202780f46b9274d63f744eb0668bc0a7acef0561fa"
+      },
+      {
+        "path": "outputs/evaluation/charts/08_average_precision_comparison.png",
+        "sha256": "739515fef684560dca33f22ed86f11ae78fcc5faa3a8451cef261fda0b8977f5"
+      },
+      {
+        "path": "outputs/evaluation/charts/09_prediction_score_distribution.png",
+        "sha256": "1afdd33cf86d38532f363dd13ee0c49b2e6d53ecb0bc1bd08e950563fcb77116"
+      },
+      {
+        "path": "outputs/evaluation/charts/10_fraud_detection_summary.png",
+        "sha256": "733fa53b8a6df43ffa656b8cd424a5c73abb16f39a5252758a4dbf6115d4ecde"
+      },
+      {
+        "path": "outputs/evaluation/charts/roc_precision_recall_interactive.html",
+        "sha256": "9dda44e17f12025652e5a52d6c210649e31dc3422557afcdad244fa96764368a"
+      },
+      {
+        "path": "models/best_model.joblib",
+        "sha256": "b1a87c2118310fa45c6e95da79026b0cf9ca448efffb9f53812c6c9085388b69"
+      },
+      {
+        "path": "models/model_metadata.json",
+        "sha256": "e97c092209261493fc46490bf458a48caa604dfa372df43155a65d3a095e2da0"
+      }
+    ]
+  },
+  "defects": {
+    "critical_found": 0,
+    "critical_fixed": 0,
+    "application_code_changed": false
+  },
+  "remaining_issues": [
+    "Four pre-existing Seaborn and Matplotlib deprecation warnings in EDA chart export tests."
+  ],
+  "manual_checks": {
+    "performed": false,
+    "required_for_audited_workflow": [],
+    "scope_note": "Responsive checks used Chrome viewport emulation. Physical devices and other browsers were outside this run."
+  }
+}

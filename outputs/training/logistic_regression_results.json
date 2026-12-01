@@ -1,0 +1,177 @@
+{
+  "status": "completed",
+  "model": "logistic",
+  "profile": "fast",
+  "jobs": 1,
+  "random_state": 42,
+  "feature_columns": [
+    "Time",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "target_column": "Class",
+  "parameters": {
+    "logistic_regression": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 1000,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "weighted_logistic_regression": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 1000,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "scikit_learn_version": "1.7.2",
+  "data": {
+    "source_file": "creditcard.csv",
+    "source_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "split_report_sha256": "768c05efef1971015bb5975edc08899c6163749382148272e505e539664db680",
+    "indices_sha256": "0c00231a5fcfd02ab528ceaf5597e30bc5316845687c86c88a4c65dc351870cc",
+    "bundles": {
+      "train": {
+        "file": "train.joblib",
+        "sha256": "f9de79b6675dcc15846d2ff4de91aa619693dd4aecfe8ead8b7f86fe3bf36d85",
+        "rows": 199364,
+        "genuine_rows": 199020,
+        "fraud_rows": 344
+      },
+      "validation": {
+        "file": "validation.joblib",
+        "sha256": "dd9f709dc0a3b91ab92007e6f784bf7a4756676be50dfca9af6ab7bcd996a72f",
+        "rows": 42721,
+        "genuine_rows": 42647,
+        "fraud_rows": 74
+      }
+    }
+  },
+  "timing_seconds": {
+    "data_verification": 4.376946000000316,
+    "experiments": 3.488009599997895
+  },
+  "evaluation_split": "validation",
+  "threshold": 0.5,
+  "decision_rule": "Predict Class 1 when its probability is greater than or equal to the threshold.",
+  "confusion_matrix_labels": [
+    0,
+    1
+  ],
+  "models": {
+    "logistic_regression": {
+      "artifact": "logistic_regression.joblib",
+      "training_time_seconds": 1.3152939999999944,
+      "validation_metrics": {
+        "accuracy": 0.9990636923292994,
+        "precision": 0.8863636363636364,
+        "recall": 0.527027027027027,
+        "f1": 0.6610169491525424,
+        "roc_auc": 0.9649495322696251,
+        "average_precision": 0.6864422136724478,
+        "confusion_matrix": [
+          [
+            42642,
+            5
+          ],
+          [
+            35,
+            39
+          ]
+        ]
+      },
+      "n_iter": [
+        23
+      ],
+      "convergence_warnings": [],
+      "artifact_sha256": "1fc55cabf6395f1ffc0ffbf0e35819242e1f56eceb5d5d1161a8b67275eff971"
+    },
+    "weighted_logistic_regression": {
+      "artifact": "weighted_logistic_regression.joblib",
+      "training_time_seconds": 1.9911055000011402,
+      "validation_metrics": {
+        "accuracy": 0.9789564851010042,
+        "precision": 0.06806282722513089,
+        "recall": 0.8783783783783784,
+        "f1": 0.12633624878522837,
+        "roc_auc": 0.9395969996305308,
+        "average_precision": 0.6812135494174896,
+        "confusion_matrix": [
+          [
+            41757,
+            890
+          ],
+          [
+            9,
+            65
+          ]
+        ]
+      },
+      "n_iter": [
+        57
+      ],
+      "convergence_warnings": [],
+      "artifact_sha256": "64daa767dbd78aaafbc2b9acb23bb6ad945d8a2de8d8d476f339fa8b2280dff4"
+    }
+  },
+  "validation_scores": {
+    "file": "logistic_regression_validation_scores.npz",
+    "rows": 42721,
+    "source_row_id_array": "source_row_id",
+    "true_label_array": "y_true",
+    "fraud_probability_arrays": [
+      "logistic_regression",
+      "weighted_logistic_regression"
+    ],
+    "sha256": "72f708f948806ba8381ab1fc363c8872893cd019bdf8e766e0f71473afcf36fd"
+  }
+}

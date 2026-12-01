@@ -1,0 +1,684 @@
+{
+  "project": "FraudShield AI",
+  "phase": 7,
+  "step": 3,
+  "date": "2026-11-25",
+  "command": "python scripts/benchmark_app.py",
+  "actual_windows_command": ".\\.venv\\Scripts\\python.exe -B scripts/benchmark_app.py",
+  "repetitions": {
+    "cold": 3,
+    "warm": 21
+  },
+  "method": "Median wall time in milliseconds. Three fresh AppTest processes for the first Dashboard render. Model cold load clears app caches, and vectorized inference uses parsed features. End-to-end batch time includes CSV parsing, inference and both export files.",
+  "baseline": {
+    "environment": {
+      "os": "Windows",
+      "python": "3.13.1",
+      "streamlit": "1.67.0",
+      "scikit_learn": "1.7.2",
+      "pandas": "2.2.3"
+    },
+    "inputs": "Bundled genuine, fraud and near-cutoff training examples repeated deterministically for batch timing.",
+    "dashboard_startup": {
+      "timing": {
+        "runs": 3,
+        "median_ms": 6149.153,
+        "min_ms": 2915.178,
+        "max_ms": 6301.098,
+        "samples_ms": [
+          6149.153,
+          6301.098,
+          2915.178
+        ]
+      },
+      "memory_mib_per_process": [
+        {
+          "rss": 210.58,
+          "peak_working_set": 210.69
+        },
+        {
+          "rss": 210.57,
+          "peak_working_set": 210.68
+        },
+        {
+          "rss": 210.54,
+          "peak_working_set": 210.65
+        }
+      ]
+    },
+    "model_sha256": "b1a87c2118310fa45c6e95da79026b0cf9ca448efffb9f53812c6c9085388b69",
+    "threshold": 0.3386318023100041,
+    "cold_model_load": {
+      "runs": 3,
+      "median_ms": 24.806,
+      "min_ms": 21.032,
+      "max_ms": 35.816,
+      "samples_ms": [
+        24.806,
+        35.816,
+        21.032
+      ]
+    },
+    "warm_model_load": {
+      "runs": 21,
+      "median_ms": 3.095,
+      "min_ms": 1.71,
+      "max_ms": 10.89,
+      "samples_ms": [
+        3.958,
+        3.145,
+        3.525,
+        3.095,
+        3.082,
+        2.817,
+        2.88,
+        3.011,
+        3.457,
+        3.355,
+        3.511,
+        2.944,
+        3.142,
+        9.002,
+        3.327,
+        2.342,
+        2.7,
+        10.89,
+        2.66,
+        1.71,
+        1.805
+      ]
+    },
+    "warm_static_report_pair": {
+      "runs": 21,
+      "median_ms": 1.479,
+      "min_ms": 1.199,
+      "max_ms": 2.72,
+      "samples_ms": [
+        2.321,
+        1.91,
+        1.392,
+        1.438,
+        1.509,
+        1.199,
+        1.286,
+        1.427,
+        1.3,
+        1.457,
+        1.311,
+        1.228,
+        1.465,
+        1.479,
+        1.536,
+        2.089,
+        2.026,
+        1.988,
+        2.155,
+        2.72,
+        2.551
+      ]
+    },
+    "single_inference": {
+      "runs": 21,
+      "median_ms": 33.314,
+      "min_ms": 27.174,
+      "max_ms": 53.662,
+      "samples_ms": [
+        38.237,
+        28.845,
+        38.293,
+        39.76,
+        43.777,
+        27.426,
+        53.662,
+        40.152,
+        47.318,
+        36.759,
+        30.566,
+        29.787,
+        41.791,
+        27.174,
+        36.426,
+        33.314,
+        30.992,
+        29.444,
+        29.129,
+        28.733,
+        29.577
+      ]
+    },
+    "example_scores": {
+      "genuine": {
+        "fraud_score": 0,
+        "predicted_class": 0,
+        "label": "Predicted genuine"
+      },
+      "fraud": {
+        "fraud_score": 0.9998541016496435,
+        "predicted_class": 1,
+        "label": "Flagged for fraud review"
+      },
+      "near_threshold": {
+        "fraud_score": 0.3352347983855013,
+        "predicted_class": 0,
+        "label": "Predicted genuine"
+      }
+    },
+    "batches": {
+      "100": {
+        "upload_sha256": "91f0e3a0721aefdad638ee2c514710a32335a279b63fa31bc5988ecc89483531",
+        "rows": 100,
+        "inference": {
+          "runs": 21,
+          "median_ms": 31.103,
+          "min_ms": 26.479,
+          "max_ms": 36.861,
+          "samples_ms": [
+            32.541,
+            33.608,
+            30.692,
+            35.712,
+            32.5,
+            36.861,
+            32.131,
+            28.423,
+            33.254,
+            27.826,
+            34.718,
+            31.103,
+            30.389,
+            27.237,
+            27.624,
+            28.613,
+            29.158,
+            27.773,
+            26.479,
+            35.152,
+            34.324
+          ]
+        },
+        "parse_score_and_build_downloads": {
+          "runs": 21,
+          "median_ms": 55.126,
+          "min_ms": 42.711,
+          "max_ms": 68.299,
+          "samples_ms": [
+            66.121,
+            68.299,
+            44.31,
+            48.648,
+            58.088,
+            51.991,
+            45.538,
+            60.951,
+            47.521,
+            47.279,
+            55.126,
+            59.62,
+            44.703,
+            48.858,
+            42.711,
+            59.007,
+            59.648,
+            63.011,
+            50.163,
+            67.833,
+            60.25
+          ]
+        },
+        "decision_sha256": "f91cf1e01108a1b42ea8db94fa32dcf82235de2dd8f495c737a70937ff60adf9",
+        "scores_rounded_to_12_dp_sha256": "cc43b0df9fc2a87eb2d0bef9104a13e59402f0837d8ce39cc67f0fbb13ce8654",
+        "retained_result_bytes": 126057,
+        "csv_output_bytes": 87561
+      },
+      "1000": {
+        "upload_sha256": "6bfe0e50f5e98d45874714d9ec58d50f9a905f7d755f13cf51d37bbedd99fc40",
+        "rows": 1000,
+        "inference": {
+          "runs": 21,
+          "median_ms": 44.611,
+          "min_ms": 25.722,
+          "max_ms": 60.023,
+          "samples_ms": [
+            36.677,
+            45.415,
+            37.037,
+            51.185,
+            44.611,
+            58.875,
+            46.511,
+            50.336,
+            58.382,
+            60.023,
+            52.564,
+            49.192,
+            50.838,
+            43.563,
+            37.448,
+            40.858,
+            37.767,
+            30.81,
+            28.17,
+            25.722,
+            28.521
+          ]
+        },
+        "parse_score_and_build_downloads": {
+          "runs": 21,
+          "median_ms": 152.405,
+          "min_ms": 110.763,
+          "max_ms": 190.239,
+          "samples_ms": [
+            112.837,
+            165.767,
+            186.87,
+            190.239,
+            123.701,
+            137.831,
+            110.763,
+            115.806,
+            134.011,
+            176.192,
+            185.029,
+            155.636,
+            152.405,
+            156.434,
+            159.206,
+            124.38,
+            162.769,
+            124.341,
+            137.999,
+            178.882,
+            140.355
+          ]
+        },
+        "decision_sha256": "6d1a060796407e0ea9bc46168c869ee95a0834cad053a9547d7c79b7e675534c",
+        "scores_rounded_to_12_dp_sha256": "9c7f197a9a3e8ab95772ffb01cdc6acc944fec27af551eafda4ec9b7400b8ebe",
+        "retained_result_bytes": 1256757,
+        "csv_output_bytes": 872961
+      }
+    },
+    "memory_mib": {
+      "after_cold_model_load": {
+        "rss": 197.61,
+        "peak_working_set": 198.59
+      },
+      "after_benchmark": {
+        "rss": 205.11,
+        "peak_working_set": 210.96
+      }
+    }
+  },
+  "optimized": {
+    "environment": {
+      "os": "Windows",
+      "python": "3.13.1",
+      "streamlit": "1.67.0",
+      "scikit_learn": "1.7.2",
+      "pandas": "2.2.3"
+    },
+    "inputs": "Bundled genuine, fraud and near-cutoff training examples repeated deterministically for batch timing.",
+    "dashboard_startup": {
+      "timing": {
+        "runs": 3,
+        "median_ms": 3805.818,
+        "min_ms": 2919.537,
+        "max_ms": 4375.19,
+        "samples_ms": [
+          4375.19,
+          3805.818,
+          2919.537
+        ]
+      },
+      "memory_mib_per_process": [
+        {
+          "rss": 209.32,
+          "peak_working_set": 209.43
+        },
+        {
+          "rss": 210.44,
+          "peak_working_set": 210.55
+        },
+        {
+          "rss": 210.12,
+          "peak_working_set": 210.23
+        }
+      ]
+    },
+    "model_sha256": "b1a87c2118310fa45c6e95da79026b0cf9ca448efffb9f53812c6c9085388b69",
+    "threshold": 0.3386318023100041,
+    "cold_model_load": {
+      "runs": 3,
+      "median_ms": 10.058,
+      "min_ms": 10.052,
+      "max_ms": 12.513,
+      "samples_ms": [
+        12.513,
+        10.052,
+        10.058
+      ]
+    },
+    "warm_model_load": {
+      "runs": 21,
+      "median_ms": 0.377,
+      "min_ms": 0.337,
+      "max_ms": 0.646,
+      "samples_ms": [
+        0.646,
+        0.404,
+        0.407,
+        0.425,
+        0.369,
+        0.362,
+        0.384,
+        0.389,
+        0.366,
+        0.383,
+        0.36,
+        0.416,
+        0.478,
+        0.409,
+        0.362,
+        0.337,
+        0.361,
+        0.375,
+        0.361,
+        0.377,
+        0.357
+      ]
+    },
+    "warm_static_report_pair": {
+      "runs": 21,
+      "median_ms": 0.693,
+      "min_ms": 0.611,
+      "max_ms": 0.924,
+      "samples_ms": [
+        0.885,
+        0.924,
+        0.693,
+        0.712,
+        0.751,
+        0.644,
+        0.725,
+        0.727,
+        0.736,
+        0.668,
+        0.665,
+        0.648,
+        0.703,
+        0.698,
+        0.698,
+        0.647,
+        0.653,
+        0.611,
+        0.661,
+        0.65,
+        0.631
+      ]
+    },
+    "single_inference": {
+      "runs": 21,
+      "median_ms": 18.045,
+      "min_ms": 17.584,
+      "max_ms": 19.711,
+      "samples_ms": [
+        18.839,
+        18.59,
+        18.16,
+        18.983,
+        19.711,
+        17.983,
+        18.045,
+        18.38,
+        17.701,
+        17.888,
+        18.582,
+        17.946,
+        17.98,
+        18.02,
+        17.584,
+        18.444,
+        18.08,
+        18.922,
+        18.003,
+        17.589,
+        17.666
+      ]
+    },
+    "example_scores": {
+      "genuine": {
+        "fraud_score": 0,
+        "predicted_class": 0,
+        "label": "Predicted genuine"
+      },
+      "fraud": {
+        "fraud_score": 0.9998541016496435,
+        "predicted_class": 1,
+        "label": "Flagged for fraud review"
+      },
+      "near_threshold": {
+        "fraud_score": 0.3352347983855013,
+        "predicted_class": 0,
+        "label": "Predicted genuine"
+      }
+    },
+    "batches": {
+      "100": {
+        "upload_sha256": "91f0e3a0721aefdad638ee2c514710a32335a279b63fa31bc5988ecc89483531",
+        "rows": 100,
+        "inference": {
+          "runs": 21,
+          "median_ms": 19.098,
+          "min_ms": 17.397,
+          "max_ms": 22.751,
+          "samples_ms": [
+            19.54,
+            17.397,
+            18.729,
+            18.352,
+            22.751,
+            20.707,
+            20.472,
+            19.664,
+            19.039,
+            18.837,
+            19.22,
+            19.118,
+            18.714,
+            18.084,
+            17.89,
+            19.382,
+            20.282,
+            19.098,
+            18.372,
+            20.85,
+            18.707
+          ]
+        },
+        "parse_score_and_build_downloads": {
+          "runs": 21,
+          "median_ms": 27.05,
+          "min_ms": 25.966,
+          "max_ms": 29.187,
+          "samples_ms": [
+            27.607,
+            26.158,
+            26.645,
+            26.81,
+            28.302,
+            26.723,
+            26.093,
+            27.188,
+            26.869,
+            27.556,
+            27.029,
+            28.514,
+            25.966,
+            26.441,
+            29.187,
+            27.05,
+            27.321,
+            27.616,
+            27.328,
+            27.262,
+            26.452
+          ]
+        },
+        "decision_sha256": "f91cf1e01108a1b42ea8db94fa32dcf82235de2dd8f495c737a70937ff60adf9",
+        "scores_rounded_to_12_dp_sha256": "cc43b0df9fc2a87eb2d0bef9104a13e59402f0837d8ce39cc67f0fbb13ce8654",
+        "retained_result_bytes": 102057,
+        "csv_output_bytes": 87561
+      },
+      "1000": {
+        "upload_sha256": "6bfe0e50f5e98d45874714d9ec58d50f9a905f7d755f13cf51d37bbedd99fc40",
+        "rows": 1000,
+        "inference": {
+          "runs": 21,
+          "median_ms": 18.584,
+          "min_ms": 17.79,
+          "max_ms": 20.159,
+          "samples_ms": [
+            19.241,
+            19.321,
+            19.141,
+            18.584,
+            17.79,
+            18.02,
+            18.734,
+            18.251,
+            19.913,
+            17.965,
+            19.44,
+            19.632,
+            19.003,
+            18.572,
+            18.192,
+            18.559,
+            18.126,
+            20.159,
+            18.622,
+            18.249,
+            18.339
+          ]
+        },
+        "parse_score_and_build_downloads": {
+          "runs": 21,
+          "median_ms": 60.617,
+          "min_ms": 59.002,
+          "max_ms": 64.253,
+          "samples_ms": [
+            59.98,
+            61.329,
+            61.324,
+            59.723,
+            62.222,
+            59.002,
+            60.617,
+            60.279,
+            60.374,
+            62.844,
+            61.875,
+            59.309,
+            59.643,
+            62.621,
+            64.253,
+            59.389,
+            63.088,
+            61.377,
+            59.513,
+            61.969,
+            59.878
+          ]
+        },
+        "decision_sha256": "6d1a060796407e0ea9bc46168c869ee95a0834cad053a9547d7c79b7e675534c",
+        "scores_rounded_to_12_dp_sha256": "9c7f197a9a3e8ab95772ffb01cdc6acc944fec27af551eafda4ec9b7400b8ebe",
+        "retained_result_bytes": 1016757,
+        "csv_output_bytes": 872961
+      }
+    },
+    "memory_mib": {
+      "after_cold_model_load": {
+        "rss": 197.5,
+        "peak_working_set": 198.49
+      },
+      "after_benchmark": {
+        "rss": 202.82,
+        "peak_working_set": 208.83
+      }
+    }
+  },
+  "median_comparison_ms": [
+    {
+      "measurement": "Cold Dashboard first render",
+      "before": 6149.153,
+      "after": 3805.818
+    },
+    {
+      "measurement": "Cold model load",
+      "before": 24.806,
+      "after": 10.058
+    },
+    {
+      "measurement": "Warm model lookup",
+      "before": 3.095,
+      "after": 0.377
+    },
+    {
+      "measurement": "Single prediction",
+      "before": 33.314,
+      "after": 18.045
+    },
+    {
+      "measurement": "100 rows, model inference",
+      "before": 31.103,
+      "after": 19.098
+    },
+    {
+      "measurement": "1,000 rows, model inference",
+      "before": 44.611,
+      "after": 18.584
+    },
+    {
+      "measurement": "100 rows, parse, score and prepare downloads",
+      "before": 55.126,
+      "after": 27.05
+    },
+    {
+      "measurement": "1,000 rows, parse, score and prepare downloads",
+      "before": 152.405,
+      "after": 60.617
+    },
+    {
+      "measurement": "Warm static JSON and CSV report lookup",
+      "before": 1.479,
+      "after": 0.693
+    }
+  ],
+  "changes": [
+    "Use artifact path and filesystem revision, plus the metadata bytes, for the cached model. Verify SHA-256 before deserializing on every cache miss.",
+    "Import view modules on navigation. The Dashboard uses small cached reports, and the existing report tabs load saved chart resources on demand.",
+    "Use shallow copies when escaping CSV text fields. Keep review columns in the batch result instead of retaining a second copy of all 30 features.",
+    "Preserve vectorized inference and the complete feature columns in prediction downloads. Keep transaction data in the user's session."
+  ],
+  "limitations": [
+    "The first Dashboard render was measured in a fresh local AppTest process. It excludes HTTP-server startup and browser rendering.",
+    "Both runs used the same machine, interpreter, packages and upload bytes. Timing varied between runs, including in the unchanged inference code, so the reductions in overall wall time cannot all be attributed to the changes.",
+    "The benchmark uses repetitions of three bundled training examples. It does not measure network transfer, concurrent sessions or larger uploads.",
+    "Operating system file caches were not flushed. Working-set snapshots include Python libraries and allocator behavior."
+  ],
+  "verified": {
+    "threshold": 0.3386318023100041,
+    "benchmark_input_hashes_match": true,
+    "predicted_classes_match": true,
+    "batch_score_hashes_match_at_12_decimal_places": true,
+    "example_score_tolerance": 1e-14,
+    "protected_artifact_checksums_matched": 23,
+    "tests": {
+      "command": "python -m pytest -v",
+      "passed": 178,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 4,
+      "seconds": 27.73
+    }
+  }
+}

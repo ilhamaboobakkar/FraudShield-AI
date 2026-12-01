@@ -1,0 +1,120 @@
+{
+  "source": {
+    "file": "creditcard.csv",
+    "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "rows": 284807,
+    "rejected_labels": 0,
+    "row_id": "Zero-based data row position in the CSV, excluding the header."
+  },
+  "random_state": 42,
+  "target_fractions": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "feature_columns": [
+    "Time",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "target_column": "Class",
+  "retained_rows": 284807,
+  "source_row_id_overlap": 0,
+  "duplicates": {
+    "policy": "Keep all rows and assign identical features and labels to one split.",
+    "method": "Use two-stage stratification to set per-class row counts. If duplicates cross the baseline split, allocate repeated groups together and fill remaining per-class slots with singleton rows.",
+    "identical_groups": 773,
+    "duplicate_rows_after_first_occurrence": 1081,
+    "baseline_crossing_groups": 397,
+    "baseline_rows_in_crossing_groups": 1046,
+    "crossing_groups": 0
+  },
+  "splits": {
+    "train": {
+      "rows": 199364,
+      "fraction_of_retained_rows": 0.6999968399653098,
+      "class_distribution": {
+        "genuine": {
+          "count": 199020,
+          "percentage": 99.82745129511848
+        },
+        "fraudulent": {
+          "count": 344,
+          "percentage": 0.17254870488152324
+        },
+        "is_imbalanced": true,
+        "majority_to_minority_ratio": 578.546511627907
+      }
+    },
+    "validation": {
+      "rows": 42721,
+      "fraction_of_retained_rows": 0.14999982444251722,
+      "class_distribution": {
+        "genuine": {
+          "count": 42647,
+          "percentage": 99.82678308092039
+        },
+        "fraudulent": {
+          "count": 74,
+          "percentage": 0.17321691907960957
+        },
+        "is_imbalanced": true,
+        "majority_to_minority_ratio": 576.3108108108108
+      }
+    },
+    "test": {
+      "rows": 42722,
+      "fraction_of_retained_rows": 0.15000333559217294,
+      "class_distribution": {
+        "genuine": {
+          "count": 42648,
+          "percentage": 99.82678713543373
+        },
+        "fraudulent": {
+          "count": 74,
+          "percentage": 0.1732128645662656
+        },
+        "is_imbalanced": true,
+        "majority_to_minority_ratio": 576.3243243243244
+      }
+    }
+  },
+  "artifacts": {
+    "train": "train.joblib",
+    "validation": "validation.joblib",
+    "test": "test.joblib",
+    "indices": "split_indices.npz"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.7.2"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-24T10:29:33.627302+00:00",
+  "evaluation_split": "test",
+  "selected_model": "weighted_random_forest",
+  "positive_label": 1,
+  "class_label_mapping": {
+    "0": "Genuine",
+    "1": "Fraud"
+  },
+  "decision_rule": "Predict Class 1 for scores greater than or equal to the frozen cutoff.",
+  "selection_policy": "Phase 4 validation selection is frozen. Test comparisons are descriptive.",
+  "score_definition": "Uncalibrated model-estimated Class 1 score for review.",
+  "precision_recall_metrics": {
+    "average_precision": "Recall-weighted precision using scikit-learn average_precision_score.",
+    "trapezoidal_pr_auc": "Trapezoidal integration of the precision-recall curve."
+  },
+  "prediction_timing_scope": "Preprocessing, model scoring and cutoff decisions. Cached runs retain original inference timings.",
+  "test_dataset": {
+    "source_csv_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "split_report_sha256": "768c05efef1971015bb5975edc08899c6163749382148272e505e539664db680",
+    "split_indices_sha256": "0c00231a5fcfd02ab528ceaf5597e30bc5316845687c86c88a4c65dc351870cc",
+    "test_bundle": "test.joblib",
+    "test_bundle_sha256": "12f413cbe2cf34d1799b4a7a21a776292b0cfc142266468eed48dd5fc16db08c",
+    "rows": 42722,
+    "fraud_rows": 74,
+    "genuine_rows": 42648,
+    "feature_order": [
+      "Time",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Amount"
+    ],
+    "source_row_id_overlap": 0,
+    "crossing_duplicate_groups": 0
+  },
+  "tested_models": [
+    {
+      "model": "weighted_random_forest",
+      "artifact": "best_model.joblib",
+      "artifact_sha256": "b1a87c2118310fa45c6e95da79026b0cf9ca448efffb9f53812c6c9085388b69",
+      "threshold": 0.3386318023100041,
+      "threshold_source": "phase4_validation_optimized",
+      "selected": true
+    },
+    {
+      "model": "logistic_regression",
+      "artifact": "logistic_regression.joblib",
+      "artifact_sha256": "1fc55cabf6395f1ffc0ffbf0e35819242e1f56eceb5d5d1161a8b67275eff971",
+      "threshold": 0.20078332048581157,
+      "threshold_source": "phase4_validation_optimized",
+      "selected": false
+    },
+    {
+      "model": "random_forest",
+      "artifact": "random_forest.joblib",
+      "artifact_sha256": "de2c1fc8f04376b2b21cffaa28383d3a8ed3131dd42d8257f26a9e50bf0a449e",
+      "threshold": 0.4353959201111163,
+      "threshold_source": "phase4_validation_optimized",
+      "selected": false
+    },
+    {
+      "model": "smote_logistic_regression",
+      "artifact": "smote_logistic_regression.joblib",
+      "artifact_sha256": "767af12497473934a249f38c9fc47e1ab46665e0ad1beb5d4271279c0e265343",
+      "threshold": 0.9394088334254554,
+      "threshold_source": "phase4_validation_optimized",
+      "selected": false
+    },
+    {
+      "model": "tuned_random_forest",
+      "artifact": "tuned_random_forest.joblib",
+      "artifact_sha256": "0405018e241573ebb2c4d8004ab28608b3cac171f31d9f761e95d467a6061859",
+      "threshold": 0.49814775507821274,
+      "threshold_source": "phase4_validation_optimized",
+      "selected": false
+    },
+    {
+      "model": "weighted_logistic_regression",
+      "artifact": "weighted_logistic_regression.joblib",
+      "artifact_sha256": "64daa767dbd78aaafbc2b9acb23bb6ad945d8a2de8d8d476f339fa8b2280dff4",
+      "threshold": 0.9999997985851167,
+      "threshold_source": "phase4_validation_optimized",
+      "selected": false
+    }
+  ],
+  "versions": {
+    "python": "3.13.1",
+    "scikit-learn": "1.7.2",
+    "imbalanced-learn": "0.14.2",
+    "numpy": "2.5.5",
+    "pandas": "2.2.3",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "training_references_sha256": {
+    "hyperparameter_results.json": "f33f50e44e41709c9e2cf996661b995353f881400edd663c327452638c0e13a8",
+    "model_metadata.json": "e97c092209261493fc46490bf458a48caa604dfa372df43155a65d3a095e2da0"
+  },
+  "output_sha256": {
+    "test_metrics.json": "19ab478c85c6677bdc89fac33892b12597c287c5acf65ac17d72d0d5a6cba5bc",
+    "test_predictions.csv": "bc16fe62b2f2686bd80297da788a0cb00a7ae227c61a8e62833e4a6204cd5547",
+    "model_comparison.csv": "ada3ddd9d7f9f5cbd7b35599fcecfb6dda4e30a18ba2b5b2071cc0398a23d3f3",
+    "classification_report.csv": "9c89f26870a838d775f8da4b89d2ca32946e8d252ba78eadd3b3f720f8f85fad",
+    "confusion_matrix.csv": "63f8592093caba33d50406b707765a0af99c539cdb49ca752366c9e36efe57e7"
+  },
+  "prediction_cache": {
+    "used": true,
+    "key_sha256": "e385118c7470df32fcf621b892f5b9b30fa18938b6a432f468419dad2d27f98b",
+    "inference_seconds_by_model": {
+      "weighted_random_forest": 0.234306899998046,
+      "logistic_regression": 0.05360540000037872,
+      "random_forest": 0.13663420000011683,
+      "smote_logistic_regression": 0.07086720000006608,
+      "tuned_random_forest": 0.19949930000075256,
+      "weighted_logistic_regression": 0.06000389999826439
+    }
+  }
+}

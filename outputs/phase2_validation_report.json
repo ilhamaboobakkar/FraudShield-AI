@@ -1,0 +1,372 @@
+{
+  "phase": 2,
+  "step": 5,
+  "status": "pass",
+  "ready_for_phase_3": true,
+  "checks_passed": 18,
+  "checks_total": 18,
+  "checks": {
+    "01_original_dataset_loads": {
+      "status": "pass",
+      "evidence": {
+        "rows": 284807,
+        "columns": 31
+      }
+    },
+    "02_expected_columns": {
+      "status": "pass",
+      "evidence": {
+        "columns": [
+          "Time",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6",
+          "V7",
+          "V8",
+          "V9",
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14",
+          "V15",
+          "V16",
+          "V17",
+          "V18",
+          "V19",
+          "V20",
+          "V21",
+          "V22",
+          "V23",
+          "V24",
+          "V25",
+          "V26",
+          "V27",
+          "V28",
+          "Amount",
+          "Class"
+        ],
+        "expected_count": 31
+      }
+    },
+    "03_valid_class_labels": {
+      "status": "pass",
+      "evidence": {
+        "observed_values": [
+          0,
+          1
+        ],
+        "missing": 0,
+        "invalid": 0,
+        "schema_error": null
+      }
+    },
+    "04_safe_missing_value_handling": {
+      "status": "pass",
+      "evidence": {
+        "original_missing_features": 0,
+        "original_missing_labels": 0,
+        "finite_outputs": true,
+        "tested": [
+          "invalid label rejection",
+          "train-fitted imputation",
+          "fully missing training column rejection"
+        ]
+      }
+    },
+    "05_duplicate_policy": {
+      "status": "pass",
+      "evidence": {
+        "exact_duplicate_rows": 1081,
+        "removed_rows": 0,
+        "policy": "Keep all rows and assign identical features and labels to one split."
+      }
+    },
+    "06_original_dataset_unchanged": {
+      "status": "pass",
+      "evidence": {
+        "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+        "baseline_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89"
+      }
+    },
+    "07_feature_order": {
+      "status": "pass",
+      "evidence": {
+        "ordered_features": [
+          "Time",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6",
+          "V7",
+          "V8",
+          "V9",
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14",
+          "V15",
+          "V16",
+          "V17",
+          "V18",
+          "V19",
+          "V20",
+          "V21",
+          "V22",
+          "V23",
+          "V24",
+          "V25",
+          "V26",
+          "V27",
+          "V28",
+          "Amount"
+        ]
+      }
+    },
+    "08_stratified_70_15_15": {
+      "status": "pass",
+      "evidence": {
+        "target_fractions": {
+          "train": 0.7,
+          "validation": 0.15,
+          "test": 0.15
+        },
+        "actual_rows": {
+          "train": 199364,
+          "validation": 42721,
+          "test": 42722
+        },
+        "source_fraud_percentage": 0.1727485630620034,
+        "class_count_rounding_within_one_row": true
+      }
+    },
+    "09_reproducible_seed_42": {
+      "status": "pass",
+      "evidence": {
+        "random_state": 42,
+        "verified_against_regeneration": true
+      }
+    },
+    "10_disjoint_source_row_ids": {
+      "status": "pass",
+      "evidence": {
+        "overlapping_ids": 0,
+        "unallocated_ids": 0,
+        "unexpected_ids": 0
+      }
+    },
+    "11_no_duplicate_leakage": {
+      "status": "pass",
+      "evidence": {
+        "raw_feature_and_label_groups_crossing": 0,
+        "raw_feature_groups_crossing": 0,
+        "transformed_feature_groups_crossing": 0
+      }
+    },
+    "12_preprocessing_fits_training_only": {
+      "status": "pass",
+      "evidence": {
+        "training_rows": 199364,
+        "fit_events": [
+          {
+            "component": "SimpleImputer",
+            "rows": 199364,
+            "columns": [
+              "Time"
+            ],
+            "matches_training_source_ids": true
+          },
+          {
+            "component": "StandardScaler",
+            "rows": 199364,
+            "columns": [
+              "Time"
+            ],
+            "matches_training_source_ids": true
+          },
+          {
+            "component": "SimpleImputer",
+            "rows": 199364,
+            "columns": [
+              "V1",
+              "V2",
+              "V3",
+              "V4",
+              "V5",
+              "V6",
+              "V7",
+              "V8",
+              "V9",
+              "V10",
+              "V11",
+              "V12",
+              "V13",
+              "V14",
+              "V15",
+              "V16",
+              "V17",
+              "V18",
+              "V19",
+              "V20",
+              "V21",
+              "V22",
+              "V23",
+              "V24",
+              "V25",
+              "V26",
+              "V27",
+              "V28"
+            ],
+            "matches_training_source_ids": true
+          },
+          {
+            "component": "SimpleImputer",
+            "rows": 199364,
+            "columns": [
+              "Amount"
+            ],
+            "matches_training_source_ids": true
+          },
+          {
+            "component": "StandardScaler",
+            "rows": 199364,
+            "columns": [
+              "Amount"
+            ],
+            "matches_training_source_ids": true
+          }
+        ],
+        "medians_and_scaling_match_training_values": true
+      }
+    },
+    "13_validation_and_test_transform_only": {
+      "status": "pass",
+      "evidence": {
+        "observed_fit_counts": {
+          "SimpleImputer": 3,
+          "StandardScaler": 2
+        },
+        "validation_fit_calls": 0,
+        "test_fit_calls": 0,
+        "held_out_labels_and_row_order_preserved": true
+      }
+    },
+    "14_no_smote": {
+      "status": "pass",
+      "evidence": {
+        "resampling_steps": [],
+        "fit_resample_calls_in_project_source": [],
+        "scope": "Phase 2 source, fitted feature pipeline, and saved splits"
+      }
+    },
+    "15_no_classifier_training": {
+      "status": "pass",
+      "evidence": {
+        "classifier_steps": [],
+        "model_artifacts": [],
+        "training_and_prediction_modules_are_placeholders": true,
+        "scope": "Phase 2 source, fitted feature pipeline, and project model directory"
+      }
+    },
+    "16_saved_splits_and_reports": {
+      "status": "pass",
+      "evidence": {
+        "indices_match": true,
+        "split_counts_match": true,
+        "protected_hashes_match": {
+          "data/creditcard.csv": true,
+          "data/processed/train.joblib": true,
+          "data/processed/validation.joblib": true,
+          "data/processed/test.joblib": true,
+          "data/processed/split_indices.npz": true,
+          "outputs/data_quality_report.json": true,
+          "outputs/preprocessing_report.json": true,
+          "outputs/split_report.json": true
+        },
+        "inspection_report_matches_rerun": true,
+        "cleaning_report_matches_rerun": true,
+        "feature_report_matches_rerun": true
+      }
+    },
+    "17_phase1_regression_checks": {
+      "status": "pass",
+      "evidence": {
+        "phase1_source_fingerprints_match": true,
+        "dependency_check": "No broken requirements found.",
+        "dataset_cli_exit_code": 0,
+        "streamlit_apptest_and_http_200": true
+      }
+    },
+    "18_unit_tests": {
+      "status": "pass",
+      "evidence": {
+        "exit_code": 0,
+        "passed": 32,
+        "output": "................................                                         [100%]\r\n32 passed in 3.14s"
+      }
+    }
+  },
+  "split_distribution": {
+    "train": {
+      "rows": 199364,
+      "fraction": 0.6999968399653098,
+      "genuine": 199020,
+      "fraudulent": 344,
+      "fraud_percentage": 0.17254870488152324
+    },
+    "validation": {
+      "rows": 42721,
+      "fraction": 0.14999982444251722,
+      "genuine": 42647,
+      "fraudulent": 74,
+      "fraud_percentage": 0.17321691907960957
+    },
+    "test": {
+      "rows": 42722,
+      "fraction": 0.15000333559217294,
+      "genuine": 42648,
+      "fraudulent": 74,
+      "fraud_percentage": 0.1732128645662656
+    }
+  },
+  "test_execution": {
+    "pytest": {
+      "exit_code": 0,
+      "passed": 32,
+      "output": "................................                                         [100%]\r\n32 passed in 3.14s"
+    },
+    "dataset": {
+      "exit_code": 0,
+      "output": "Rows: 284,807\r\nColumns: 31\r\nMissing values: 0\r\nDuplicate rows: 1,081\r\nGenuine transactions (Class 0): 284,315\r\nFraudulent transactions (Class 1): 492\r\nFraud percentage: 0.1727%"
+    },
+    "feature_preprocessing": {
+      "exit_code": 0,
+      "output": "Fitted preprocessing on the training partition.\r\nTrain      199,364 rows x 30 finite features\r\nValidation  42,721 rows x 30 finite features\r\nTest        42,722 rows x 30 finite features\r\nFeature preprocessing results saved to C:\\Users\\DELL\\Desktop\\Credit-card-fraud-detection\\outputs\\preprocessing_report.json"
+    },
+    "verify_splits": {
+      "exit_code": 0,
+      "output": "Train      199,364 rows, 0.1725% fraud\r\nValidation  42,721 rows, 0.1732% fraud\r\nTest        42,722 rows, 0.1732% fraud\r\nSource row ID overlap: 0.\r\nIdentical groups crossing partitions: 0.\r\nSaved indices, feature values, and labels verified against the source CSV."
+    },
+    "streamlit": {
+      "exit_code": 0,
+      "http_200": true,
+      "port": 60178
+    },
+    "pip_check": {
+      "exit_code": 0,
+      "output": "No broken requirements found."
+    }
+  },
+  "resolved_findings": [
+    "The standalone pipeline previously dropped fully missing training features. It now rejects those inputs and preserves the unfitted-pipeline error contract."
+  ],
+  "warnings": [
+    "Fraud is a rare class. The validation and test partitions each contain 74 fraud cases."
+  ]
+}

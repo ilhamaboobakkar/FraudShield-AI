@@ -1,0 +1,181 @@
+{
+  "project": "FraudShield AI",
+  "phase": 7,
+  "step": 2,
+  "audit_date": "2026-11-25",
+  "scope": "Local Windows Streamlit application and its workspace artifacts",
+  "severity_summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 5,
+    "Low": 4
+  },
+  "findings": [
+    {
+      "id": "SEC-01",
+      "severity": "Medium",
+      "status": "fixed",
+      "title": "Incomplete Git secret and private-data exclusions",
+      "location": ".gitignore",
+      "resolution": "Added dotenv overrides, Streamlit secrets, key material, private data, row-level predictions, and temporary artifacts to ignore rules."
+    },
+    {
+      "id": "SEC-02",
+      "severity": "Medium",
+      "status": "fixed",
+      "title": "Internal error details could reach the browser",
+      "location": ".streamlit/config.toml and ui/views/",
+      "resolution": "Disabled Streamlit exception details in the browser and replaced raw artifact, parsing, and inference messages with safe actionable text."
+    },
+    {
+      "id": "SEC-03",
+      "severity": "Medium",
+      "status": "fixed",
+      "title": "A non-CSV file could abort the page rerun",
+      "location": "ui/views/batch.py",
+      "resolution": "The app checks the suffix before reading uploaded bytes, clears previous results, and displays a CSV retry message."
+    },
+    {
+      "id": "DEP-01",
+      "severity": "Medium",
+      "status": "fixed",
+      "title": "Install range permitted affected Streamlit builds on Windows",
+      "location": "requirements.txt",
+      "advisory": "GHSA-7p48-42j8-8846",
+      "source": "https://github.com/streamlit/streamlit/security/advisories/GHSA-7p48-42j8-8846",
+      "installed_version": "1.67.0",
+      "resolution": "Raised the minimum supported requirement to the vendor's patched 1.54.0. The installed version was already outside the affected range."
+    },
+    {
+      "id": "DEP-02",
+      "severity": "Medium",
+      "status": "open",
+      "title": "The installed CPython runtime predates security fixes",
+      "location": ".venv base interpreter",
+      "installed_version": "3.13.1",
+      "advisory_examples": [
+        "CVE-2025-4517",
+        "CVE-2025-4330"
+      ],
+      "source": "https://www.python.org/downloads/release/python-3134/",
+      "resolution": "Validate a separately provisioned security-patched Python environment with the saved model and full suite. These examples apply to archive handling, which is outside the application's CSV upload path."
+    },
+    {
+      "id": "SEC-04",
+      "severity": "Low",
+      "status": "fixed",
+      "title": "Fixed row limit and unbounded parsed column count",
+      "location": "ui/batch_data.py and ui/views/batch.py",
+      "resolution": "Added a configurable row cap and a 256-column limit. Changing the row cap invalidates staged predictions."
+    },
+    {
+      "id": "SEC-05",
+      "severity": "Low",
+      "status": "fixed",
+      "title": "Spreadsheet escaping covered only a subset of leading control characters",
+      "location": "ui/batch_data.py",
+      "resolution": "Expanded formula-prefix detection for Unicode formatting and leading control characters while preserving ordinary numeric exports."
+    },
+    {
+      "id": "SEC-06",
+      "severity": "Low",
+      "status": "fixed",
+      "title": "Missing optional branding could stop startup",
+      "location": "app.py, ui/components.py and ui/theme.py",
+      "resolution": "The dashboard renders when the icon or CSS asset is missing."
+    },
+    {
+      "id": "SEC-07",
+      "severity": "Low",
+      "status": "residual",
+      "title": "Local joblib loading depends on artifact provenance",
+      "location": "models/best_model.joblib and models/model_metadata.json",
+      "resolution": "Keep the model and manifest in a trusted local directory. The checksum detects mismatches, and both files must come from a trusted source."
+    }
+  ],
+  "secret_management": {
+    "reviewed_text_files": 102,
+    "binary_files_skipped": 47,
+    "configuration_paths_present": [
+      ".env.example"
+    ],
+    "possible_credential_locations": [],
+    "unreadable_paths": [],
+    "git_metadata_present": false,
+    "confirmed_exposure_locations": [],
+    "initial_heuristic_match_review": [
+      {
+        "file": "outputs/eda/charts/10_amount_vs_time_scatter.html",
+        "matches": 8,
+        "all_matched_bytes_are_in_installed_plotly_bundle": true,
+        "matches_in_project_graph_data": 0
+      },
+      {
+        "file": "outputs/evaluation/charts/roc_precision_recall_interactive.html",
+        "matches": 8,
+        "all_matched_bytes_are_in_installed_plotly_bundle": true,
+        "matches_in_project_graph_data": 0
+      }
+    ],
+    "rotation_recommended": false,
+    "scan_scope_note": "Readable project text, including dotenv files if present. Virtual environments, caches, binaries and archives were excluded or not decoded. No tracked history was present."
+  },
+  "git": {
+    "workspace_is_git_checkout": false,
+    "tracked_files_and_history": "unavailable",
+    "scratch_ignored_cases_passed": 21,
+    "scratch_public_examples_retained": 5
+  },
+  "runtime_controls": {
+    "bind_address": "127.0.0.1",
+    "telemetry": false,
+    "browser_error_details": "none",
+    "uploader_csv_extension_required": true,
+    "default_upload_mebibytes": 50,
+    "default_row_limit": 50000,
+    "maximum_columns": 256,
+    "row_limit_env": "FRAUDSHIELD_MAX_BATCH_ROWS",
+    "uploads_storage": "in-memory session",
+    "provided_filename_used_as_path": false,
+    "artifact_checksum_before_joblib": true,
+    "application_input_requires_finite_features": true
+  },
+  "dependencies": {
+    "pip_check": {
+      "command": "python -m pip check",
+      "exit_code": 0,
+      "result": "No broken requirements found."
+    },
+    "pip_audit": {
+      "installed": false,
+      "status": "not_run"
+    },
+    "advisory_scope": "Targeted review of official Streamlit and CPython advisories. No comprehensive package CVE scan.",
+    "installed_environment_changed": false
+  },
+  "tests": {
+    "focused": {
+      "command": "python -m pytest -v -x tests/test_security.py",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 11.7
+    },
+    "complete": {
+      "command": "python -m pytest -v",
+      "passed": 178,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 4,
+      "seconds": 73.07
+    }
+  },
+  "startup_health": {
+    "url": "http://127.0.0.1:8509/_stcore/health",
+    "result": "ok"
+  },
+  "integrity": {
+    "protected_checksums_matched": 23,
+    "threshold": 0.3386318023100041
+  }
+}

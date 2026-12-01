@@ -1,0 +1,86 @@
+topic,metric,scope,group,feature,value,unit,chart,evidence_source
+Class distribution,Transactions,full_dataset,All,Class,284807,rows,,eda_statistics.json
+Class distribution,Genuine count,full_dataset,All,Class,284315,rows,,eda_statistics.json
+Class distribution,Fraud count,full_dataset,All,Class,492,rows,,eda_statistics.json
+Class distribution,Fraud share,full_dataset,All,Class,0.1727485630620034,percent,,eda_statistics.json
+Class distribution,Transactions,training,All,Class,199364,rows,charts/01_class_distribution.png,eda_statistics.json
+Class distribution,Genuine count,training,All,Class,199020,rows,charts/01_class_distribution.png,eda_statistics.json
+Class distribution,Fraud count,training,All,Class,344,rows,charts/01_class_distribution.png,eda_statistics.json
+Class distribution,Fraud share,training,All,Class,0.17254870488152324,percent,charts/02_fraud_percentage.png,eda_statistics.json
+Class distribution,Transactions,validation_aggregate,All,Class,42721,rows,,../split_report.json
+Class distribution,Genuine count,validation_aggregate,All,Class,42647,rows,,../split_report.json
+Class distribution,Fraud count,validation_aggregate,All,Class,74,rows,,../split_report.json
+Class distribution,Fraud share,validation_aggregate,All,Class,0.17321691907960957,percent,,../split_report.json
+Class distribution,Transactions,test_aggregate,All,Class,42722,rows,,../split_report.json
+Class distribution,Genuine count,test_aggregate,All,Class,42648,rows,,../split_report.json
+Class distribution,Fraud count,test_aggregate,All,Class,74,rows,,../split_report.json
+Class distribution,Fraud share,test_aggregate,All,Class,0.1732128645662656,percent,,../split_report.json
+Dataset overview,Columns,full_dataset,All,,31,columns,,eda_statistics.json
+Dataset overview,Columns,training,All,,31,columns,,eda_statistics.json
+Dataset quality,Missing cells,training,All,,0,cells,,eda_statistics.json
+Dataset quality,Exact duplicates after first occurrence,training,All,,755,rows,,eda_statistics.json
+Class imbalance,Genuine per fraud,training,All,Class,578.546511627907,ratio,charts/02_fraud_percentage.png,eda_statistics.json
+Amount patterns,Mean,training,All,Amount,88.3712059348729,original amount units,charts/03_transaction_amount_distribution.png,eda_statistics.json
+Amount patterns,Median,training,All,Amount,22,original amount units,charts/03_transaction_amount_distribution.png,eda_statistics.json
+Amount patterns,Q1,training,All,Amount,5.62,original amount units,charts/03_transaction_amount_distribution.png,eda_statistics.json
+Amount patterns,Q3,training,All,Amount,77,original amount units,charts/03_transaction_amount_distribution.png,eda_statistics.json
+Amount patterns,Minimum,training,All,Amount,0,original amount units,charts/03_transaction_amount_distribution.png,eda_statistics.json
+Amount patterns,Maximum,training,All,Amount,25691.16,original amount units,charts/03_transaction_amount_distribution.png,eda_statistics.json
+Amount patterns,Sample standard deviation,training,All,Amount,249.0573418370555,original amount units,charts/03_transaction_amount_distribution.png,eda_statistics.json
+Amount patterns,Mean,training,Genuine,Amount,88.31612245000501,original amount units,charts/04_amount_by_class_boxplot.png,eda_statistics.json
+Amount patterns,Median,training,Genuine,Amount,22,original amount units,charts/04_amount_by_class_boxplot.png,eda_statistics.json
+Amount patterns,Q1,training,Genuine,Amount,5.68,original amount units,charts/04_amount_by_class_boxplot.png,eda_statistics.json
+Amount patterns,Q3,training,Genuine,Amount,77,original amount units,charts/04_amount_by_class_boxplot.png,eda_statistics.json
+Amount patterns,IQR,training,Genuine,Amount,71.32,original amount units,charts/04_amount_by_class_boxplot.png,eda_statistics.json
+Amount patterns,Mean,training,Fraudulent,Amount,120.23956395348839,original amount units,charts/04_amount_by_class_boxplot.png,eda_statistics.json
+Amount patterns,Median,training,Fraudulent,Amount,7.025,original amount units,charts/04_amount_by_class_boxplot.png,eda_statistics.json
+Amount patterns,Q1,training,Fraudulent,Amount,1,original amount units,charts/04_amount_by_class_boxplot.png,eda_statistics.json
+Amount patterns,Q3,training,Fraudulent,Amount,105.89,original amount units,charts/04_amount_by_class_boxplot.png,eda_statistics.json
+Amount patterns,IQR,training,Fraudulent,Amount,104.89,original amount units,charts/04_amount_by_class_boxplot.png,eda_statistics.json
+Time patterns,Minimum elapsed time,training,All,Time,0,seconds,charts/05_transaction_time_distribution.png,eda_statistics.json
+Time patterns,Maximum elapsed time,training,All,Time,172792,seconds,charts/05_transaction_time_distribution.png,eda_statistics.json
+Time patterns,Median elapsed time,training,All,Time,23.534583333333334,hours,charts/05_transaction_time_distribution.png,eda_statistics.json
+Time patterns,Peak bin count (20 to 22 elapsed hours),training,Genuine,Time,13313,rows,charts/05_transaction_time_distribution.png,../../data/processed/train.joblib
+Time patterns,Peak bin share (20 to 22 elapsed hours),training,Genuine,Time,6.689277459551803,percent of class,charts/05_transaction_time_distribution.png,../../data/processed/train.joblib
+Time patterns,Peak bin count (10 to 12 elapsed hours),training,Fraudulent,Time,34,rows,charts/05_transaction_time_distribution.png,../../data/processed/train.joblib
+Time patterns,Peak bin share (10 to 12 elapsed hours),training,Fraudulent,Time,9.883720930232558,percent of class,charts/05_transaction_time_distribution.png,../../data/processed/train.joblib
+Feature correlations,Pearson r with Class,training,All,V17,-0.3256939478379135,Pearson r,charts/07_top_features_correlated_with_fraud.png,eda_statistics.json
+Feature correlations,Pearson r with Class,training,All,V14,-0.31087553068898116,Pearson r,charts/07_top_features_correlated_with_fraud.png,eda_statistics.json
+Feature correlations,Pearson r with Class,training,All,V12,-0.2659697398613616,Pearson r,charts/07_top_features_correlated_with_fraud.png,eda_statistics.json
+Feature correlations,Pearson r with Class,training,All,V10,-0.21757339870199616,Pearson r,charts/07_top_features_correlated_with_fraud.png,eda_statistics.json
+Feature correlations,Pearson r with Class,training,All,V16,-0.19929692130587864,Pearson r,charts/07_top_features_correlated_with_fraud.png,eda_statistics.json
+Feature correlations,Pearson r with Class,training,All,V3,-0.19050843227318912,Pearson r,charts/07_top_features_correlated_with_fraud.png,eda_statistics.json
+Feature correlations,Pearson r with Class,training,All,V7,-0.18532451752346557,Pearson r,charts/07_top_features_correlated_with_fraud.png,eda_statistics.json
+Feature correlations,Pearson r with Class,training,All,V11,0.15996595982820688,Pearson r,charts/07_top_features_correlated_with_fraud.png,eda_statistics.json
+Feature correlations,Pearson r with Class,training,All,V4,0.13529909943126248,Pearson r,charts/07_top_features_correlated_with_fraud.png,eda_statistics.json
+Feature correlations,Pearson r with Class,training,All,V18,-0.11152624798304547,Pearson r,charts/07_top_features_correlated_with_fraud.png,eda_statistics.json
+Feature correlations,Pearson r with Class,training,All,Time,-0.014198725048287385,Pearson r,charts/06_correlation_heatmap.png,eda_statistics.json
+Feature correlations,Pearson r with Class,training,All,Amount,0.005319763047883068,Pearson r,charts/06_correlation_heatmap.png,eda_statistics.json
+Feature correlations,Strongest absolute predictor-pair correlation,training,All,V2 and Amount,-0.5271641966374147,Pearson r,charts/06_correlation_heatmap.png,eda_statistics.json
+Selected PCA features,Median score,training,Genuine,V17,-0.06475168091719785,PCA score,charts/08_selected_pca_feature_distributions.png,../../data/processed/train.joblib
+Selected PCA features,Median score,training,Fraudulent,V17,-5.20483482250944,PCA score,charts/08_selected_pca_feature_distributions.png,../../data/processed/train.joblib
+Selected PCA features,Median score,training,Genuine,V14,0.05248231957494495,PCA score,charts/08_selected_pca_feature_distributions.png,../../data/processed/train.joblib
+Selected PCA features,Median score,training,Fraudulent,V14,-6.99243701747829,PCA score,charts/08_selected_pca_feature_distributions.png,../../data/processed/train.joblib
+Selected PCA features,Median score,training,Genuine,V12,0.14004320329394748,PCA score,charts/08_selected_pca_feature_distributions.png,../../data/processed/train.joblib
+Selected PCA features,Median score,training,Fraudulent,V12,-5.659674981767935,PCA score,charts/08_selected_pca_feature_distributions.png,../../data/processed/train.joblib
+Selected PCA features,Median score,training,Genuine,V10,-0.08982250264789385,PCA score,charts/08_selected_pca_feature_distributions.png,../../data/processed/train.joblib
+Selected PCA features,Median score,training,Fraudulent,V10,-4.60472974800342,PCA score,charts/08_selected_pca_feature_distributions.png,../../data/processed/train.joblib
+Amount outliers,Q1,training,All,Amount,5.62,original amount units,charts/09_amount_outlier_boxplot.png,eda_statistics.json
+Amount outliers,Q3,training,All,Amount,77,original amount units,charts/09_amount_outlier_boxplot.png,eda_statistics.json
+Amount outliers,IQR,training,All,Amount,71.38,original amount units,charts/09_amount_outlier_boxplot.png,eda_statistics.json
+Amount outliers,Lower 1.5 IQR fence,training,All,Amount,-101.44999999999999,original amount units,charts/09_amount_outlier_boxplot.png,eda_statistics.json
+Amount outliers,Upper 1.5 IQR fence,training,All,Amount,184.07,original amount units,charts/09_amount_outlier_boxplot.png,eda_statistics.json
+Amount outliers,Rows below lower fence,training,All,Amount,0,rows,charts/09_amount_outlier_boxplot.png,eda_statistics.json
+Amount outliers,Rows above upper fence,training,All,Amount,22356,rows,charts/09_amount_outlier_boxplot.png,eda_statistics.json
+Amount outliers,Share of training rows flagged,training,All,Amount,11.21365943700969,percent,charts/09_amount_outlier_boxplot.png,eda_statistics.json
+Amount outliers,Rows above upper fence,training,Genuine,Amount,22295,rows,charts/09_amount_outlier_boxplot.png,../../data/processed/train.joblib
+Amount outliers,Within-class share above upper fence,training,Genuine,Amount,11.202391719425183,percent of class,charts/09_amount_outlier_boxplot.png,../../data/processed/train.joblib
+Amount outliers,Rows above upper fence,training,Fraudulent,Amount,61,rows,charts/09_amount_outlier_boxplot.png,../../data/processed/train.joblib
+Amount outliers,Within-class share above upper fence,training,Fraudulent,Amount,17.732558139534884,percent of class,charts/09_amount_outlier_boxplot.png,../../data/processed/train.joblib
+Amount outliers,Fraud share among flagged rows,training,Flagged rows,Class,0.2728573984612632,percent,charts/09_amount_outlier_boxplot.png,../../data/processed/train.joblib
+Scatter sampling,Genuine observations sampled,training_scatter,Genuine,Time and Amount,5000,rows,charts/10_amount_vs_time_scatter.png,../../src/eda_charts.py
+Scatter sampling,Fraud observations displayed,training_scatter,Fraudulent,Time and Amount,344,rows,charts/10_amount_vs_time_scatter.png,eda_statistics.json
+Scatter sampling,Random seed,training_scatter,Genuine,,42,seed,charts/10_amount_vs_time_scatter.png,../split_report.json
+Evaluation reference,Always-genuine rule accuracy (arithmetic),training_reference,All,Class,99.82745129511848,percent,charts/01_class_distribution.png,eda_statistics.json
+Evaluation reference,Fraud cases detected by always-genuine rule (arithmetic),training_reference,Fraudulent,Class,0,rows,charts/01_class_distribution.png,eda_statistics.json
+Evaluation limitation,Recall change per additional true positive,validation_and_test_aggregates,Fraudulent,Class,1.3513513513513513,percentage points,,../split_report.json

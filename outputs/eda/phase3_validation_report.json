@@ -1,0 +1,696 @@
+{
+  "phase": 3,
+  "step": 5,
+  "status": "pass",
+  "ready_for_phase_4": true,
+  "checks_passed": 19,
+  "checks_total": 19,
+  "checks": {
+    "01_original_dataset_unchanged": {
+      "status": "pass",
+      "evidence": {
+        "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89"
+      }
+    },
+    "02_statistics_computed_from_data": {
+      "status": "pass",
+      "evidence": {
+        "reproduced_saved_statistics_and_csv": true,
+        "numeric_summaries_verified_independently": true
+      }
+    },
+    "03_no_fabricated_statistics_or_model_metrics": {
+      "status": "pass",
+      "evidence": {
+        "numeric_csv_records_reconciled": 85,
+        "accuracy_example": "Always-genuine arithmetic using training label counts",
+        "classifier_fit_or_prediction_calls": []
+      }
+    },
+    "04_class_counts_and_prevalence": {
+      "status": "pass",
+      "evidence": {
+        "checked_csv_rows": 8
+      }
+    },
+    "05_eda_uses_training_features": {
+      "status": "pass",
+      "evidence": {
+        "summary_bundles_opened": [
+          "train.joblib"
+        ],
+        "chart_bundles_opened": [
+          "train.joblib"
+        ],
+        "source_csv_reads": [
+          {
+            "nrows": 0
+          },
+          {
+            "usecols": [
+              "Class"
+            ],
+            "low_memory": false
+          }
+        ]
+      }
+    },
+    "06_feature_insights_exclude_test_labels": {
+      "status": "pass",
+      "evidence": {
+        "training_pca_selection": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ]
+      }
+    },
+    "07_ten_png_charts_exist": {
+      "status": "pass",
+      "evidence": {
+        "verified_png_count": 10
+      }
+    },
+    "08_chart_titles_and_labels_readable": {
+      "status": "pass",
+      "evidence": {
+        "visual_review": "Inspected a contact sheet of all ten saved PNGs.",
+        "titles_and_axes": [
+          {
+            "file": "charts/01_class_distribution.png",
+            "title": "Transaction counts by class",
+            "labels": [
+              "Transactions (linear scale)"
+            ]
+          },
+          {
+            "file": "charts/02_fraud_percentage.png",
+            "title": "Fraud prevalence",
+            "labels": [
+              "Full 0\u2013100% scale",
+              "Fraud detail \u00b7 0\u20131% scale"
+            ]
+          },
+          {
+            "file": "charts/03_transaction_amount_distribution.png",
+            "title": "Transaction amount distribution",
+            "labels": [
+              "Amount (log(1 + Amount) spacing)",
+              "Transactions per bin"
+            ]
+          },
+          {
+            "file": "charts/04_amount_by_class_boxplot.png",
+            "title": "Transaction amounts by class",
+            "labels": [
+              "Amount (log(1 + Amount) spacing)"
+            ]
+          },
+          {
+            "file": "charts/05_transaction_time_distribution.png",
+            "title": "Transaction timing by class",
+            "labels": [
+              "Hours since the first recorded transaction",
+              "Share within class per bin"
+            ]
+          },
+          {
+            "file": "charts/06_correlation_heatmap.png",
+            "title": "Training correlation matrix",
+            "labels": [
+              "Pearson r"
+            ]
+          },
+          {
+            "file": "charts/07_top_features_correlated_with_fraud.png",
+            "title": "Features most correlated with fraud",
+            "labels": [
+              "Pearson r with Class"
+            ]
+          },
+          {
+            "file": "charts/08_selected_pca_feature_distributions.png",
+            "title": "Selected PCA component distributions",
+            "labels": [
+              "Anonymized PCA score",
+              "Share within class per bin",
+              "V17",
+              "Anonymized PCA score",
+              "Percent",
+              "V14",
+              "Anonymized PCA score",
+              "Share within class per bin",
+              "V12",
+              "Anonymized PCA score",
+              "Percent",
+              "V10"
+            ]
+          },
+          {
+            "file": "charts/09_amount_outlier_boxplot.png",
+            "title": "Transaction amount outliers",
+            "labels": [
+              "Amount (linear detail)",
+              "Central range and upper fence",
+              "Transactions",
+              "Outlier counts"
+            ]
+          },
+          {
+            "file": "charts/10_amount_vs_time_scatter.png",
+            "title": "Transaction amount versus time",
+            "labels": [
+              "Hours since the first recorded transaction",
+              "Amount (log(1 + Amount) spacing)"
+            ]
+          }
+        ]
+      }
+    },
+    "09_appropriate_axes_and_scales": {
+      "status": "pass",
+      "evidence": {
+        "scales": "Zero-based class counts, labeled log spacing for Amount, within-class histograms, symmetric Pearson limits."
+      }
+    },
+    "10_sampling_is_disclosed": {
+      "status": "pass",
+      "evidence": {
+        "genuine_sample": 5000,
+        "fraud_rows": 344,
+        "seed": 42,
+        "caption": "Training split \u00b7 5,000 sampled genuine, all 344 fraud cases with observed coordinates \u00b7 Seed 42 Sampling changes the displayed class mix. Amount tick labels show original units."
+      }
+    },
+    "11_pearson_correlations_correct": {
+      "status": "pass",
+      "evidence": {
+        "method": "Independent NumPy Pearson correlation matrix",
+        "strongest_feature": "V17",
+        "strongest_r": -0.3256939478379183
+      }
+    },
+    "12_notebook_executes": {
+      "status": "pass",
+      "evidence": {
+        "code_cells_executed": 15,
+        "embedded_pngs": 10,
+        "sections": 20
+      }
+    },
+    "13_notebook_relative_paths": {
+      "status": "pass",
+      "evidence": {
+        "resolved_project_relative_inputs": true,
+        "working_directory_check": "nbconvert execution from project root"
+      }
+    },
+    "14_findings_file_exists": {
+      "status": "pass",
+      "evidence": {
+        "path": "outputs/eda/eda_findings.md"
+      }
+    },
+    "15_findings_match_computed_results": {
+      "status": "pass",
+      "evidence": {
+        "reported_values_reconciled": true,
+        "all_ten_chart_links": true,
+        "summary_records": 85
+      }
+    },
+    "16_phase1_and_phase2_regressions": {
+      "status": "pass",
+      "evidence": {
+        "pytest_passed": 51,
+        "phase1": "Dataset CLI and Streamlit AppTest",
+        "phase2": "Saved splits verified against source and feature preprocessing reproduced"
+      }
+    },
+    "17_no_ml_classifier_trained": {
+      "status": "pass",
+      "evidence": {
+        "phase3_fit_or_prediction_calls": [],
+        "model_files": [],
+        "training_module_is_placeholder": true,
+        "scope": "Current Phase 3 sources, executed notebook, and model directory"
+      }
+    },
+    "18_held_out_rows_not_resampled": {
+      "status": "pass",
+      "evidence": {
+        "validation_rows": 42721,
+        "test_rows": 42722,
+        "verified_raw_values_and_labels": true
+      }
+    },
+    "19_no_eda_leakage_detected": {
+      "status": "pass",
+      "evidence": {
+        "source_row_ids_disjoint_and_complete": true,
+        "identical_feature_groups_crossing": 0,
+        "protected_artifacts_match": {
+          "data/creditcard.csv": true,
+          "data/processed/train.joblib": true,
+          "data/processed/validation.joblib": true,
+          "data/processed/test.joblib": true,
+          "data/processed/split_indices.npz": true,
+          "outputs/data_quality_report.json": true,
+          "outputs/preprocessing_report.json": true,
+          "outputs/split_report.json": true,
+          "outputs/phase2_validation_report.json": true,
+          "outputs/eda/eda_statistics.json": true,
+          "outputs/eda/class_distribution.csv": true,
+          "outputs/eda/eda_findings.md": true,
+          "outputs/eda/eda_summary.csv": true,
+          "notebooks/eda.ipynb": true,
+          "outputs/eda/charts/01_class_distribution.png": true,
+          "outputs/eda/charts/02_fraud_percentage.png": true,
+          "outputs/eda/charts/03_transaction_amount_distribution.png": true,
+          "outputs/eda/charts/04_amount_by_class_boxplot.png": true,
+          "outputs/eda/charts/05_transaction_time_distribution.png": true,
+          "outputs/eda/charts/06_correlation_heatmap.png": true,
+          "outputs/eda/charts/07_top_features_correlated_with_fraud.png": true,
+          "outputs/eda/charts/08_selected_pca_feature_distributions.png": true,
+          "outputs/eda/charts/09_amount_outlier_boxplot.png": true,
+          "outputs/eda/charts/10_amount_vs_time_scatter.html": true,
+          "outputs/eda/charts/10_amount_vs_time_scatter.png": true
+        }
+      }
+    }
+  },
+  "dataset_statistics": {
+    "partitions": {
+      "full_dataset": {
+        "rows": 284807,
+        "genuine_count": 284315,
+        "fraudulent_count": 492,
+        "fraud_percentage": 0.1727485630620034,
+        "genuine_percentage": 99.827251436938,
+        "majority_to_minority_ratio": 577.8760162601626
+      },
+      "train": {
+        "rows": 199364,
+        "genuine_count": 199020,
+        "fraudulent_count": 344,
+        "fraud_percentage": 0.17254870488152324,
+        "genuine_percentage": 99.82745129511848,
+        "majority_to_minority_ratio": 578.546511627907
+      },
+      "validation": {
+        "rows": 42721,
+        "genuine_count": 42647,
+        "fraudulent_count": 74,
+        "fraud_percentage": 0.17321691907960957,
+        "genuine_percentage": 99.82678308092039,
+        "majority_to_minority_ratio": 576.3108108108108
+      },
+      "test": {
+        "rows": 42722,
+        "genuine_count": 42648,
+        "fraudulent_count": 74,
+        "fraud_percentage": 0.1732128645662656,
+        "genuine_percentage": 99.82678713543373,
+        "majority_to_minority_ratio": 576.3243243243244
+      }
+    },
+    "source_columns": 31,
+    "training_missing_cells": 0,
+    "training_duplicate_rows": 755,
+    "training_amount_median": 22.0,
+    "training_amount_outliers": 22356,
+    "fraud_cases_among_training_amount_outliers": 61
+  },
+  "charts": [
+    {
+      "file": "charts/01_class_distribution.png",
+      "width": 2352,
+      "height": 1368,
+      "dpi": 240,
+      "format": "PNG",
+      "nonblank": true,
+      "matches_regenerated_pixels": true,
+      "title": "Transaction counts by class",
+      "title_font_size": 23.0,
+      "captions": [
+        "Training split \u00b7 Exact transaction counts"
+      ],
+      "labels": [
+        "Transactions (linear scale)"
+      ],
+      "xscale": "linear",
+      "xlim": [
+        0.0,
+        244794.6
+      ],
+      "axes_xlim": [
+        [
+          0.0,
+          244794.6
+        ]
+      ]
+    },
+    {
+      "file": "charts/02_fraud_percentage.png",
+      "width": 2352,
+      "height": 1536,
+      "dpi": 240,
+      "format": "PNG",
+      "nonblank": true,
+      "matches_regenerated_pixels": true,
+      "title": "Fraud prevalence",
+      "title_font_size": 23.0,
+      "captions": [
+        "Training split \u00b7 Percentage of all transactions",
+        "344 fraud cases among 199,364 training transactions."
+      ],
+      "labels": [
+        "Full 0\u2013100% scale",
+        "Fraud detail \u00b7 0\u20131% scale"
+      ],
+      "xscale": "linear",
+      "xlim": [
+        0.0,
+        100.0
+      ],
+      "axes_xlim": [
+        [
+          0.0,
+          100.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "file": "charts/03_transaction_amount_distribution.png",
+      "width": 2352,
+      "height": 1368,
+      "dpi": 240,
+      "format": "PNG",
+      "nonblank": true,
+      "matches_regenerated_pixels": true,
+      "title": "Transaction amount distribution",
+      "title_font_size": 23.0,
+      "captions": [
+        "Training split \u00b7 199,364 observed amounts",
+        "Bins have equal width on the transformed scale. Tick labels show amounts in original units."
+      ],
+      "labels": [
+        "Amount (log(1 + Amount) spacing)",
+        "Transactions per bin"
+      ],
+      "xscale": "linear",
+      "xlim": [
+        0.0,
+        10.560098812616896
+      ],
+      "axes_xlim": [
+        [
+          0.0,
+          10.560098812616896
+        ]
+      ]
+    },
+    {
+      "file": "charts/04_amount_by_class_boxplot.png",
+      "width": 2352,
+      "height": 1368,
+      "dpi": 240,
+      "format": "PNG",
+      "nonblank": true,
+      "matches_regenerated_pixels": true,
+      "title": "Transaction amounts by class",
+      "title_font_size": 23.0,
+      "captions": [
+        "Training split \u00b7 Quartiles and 1.5\u00d7IQR whiskers",
+        "Boxes and whiskers use all observed amounts. Individual points outside the whiskers are omitted."
+      ],
+      "labels": [
+        "Amount (log(1 + Amount) spacing)"
+      ],
+      "xscale": "function",
+      "xlim": [
+        0.0,
+        274.281
+      ],
+      "axes_xlim": [
+        [
+          0.0,
+          274.281
+        ]
+      ]
+    },
+    {
+      "file": "charts/05_transaction_time_distribution.png",
+      "width": 2352,
+      "height": 1368,
+      "dpi": 240,
+      "format": "PNG",
+      "nonblank": true,
+      "matches_regenerated_pixels": true,
+      "title": "Transaction timing by class",
+      "title_font_size": 23.0,
+      "captions": [
+        "Training split \u00b7 Shared two-hour bins",
+        "Each class is normalized to its own observed transaction count."
+      ],
+      "labels": [
+        "Hours since the first recorded transaction",
+        "Share within class per bin"
+      ],
+      "xscale": "linear",
+      "xlim": [
+        0.0,
+        48.0
+      ],
+      "axes_xlim": [
+        [
+          0.0,
+          48.0
+        ]
+      ]
+    },
+    {
+      "file": "charts/06_correlation_heatmap.png",
+      "width": 2880,
+      "height": 2736,
+      "dpi": 240,
+      "format": "PNG",
+      "nonblank": true,
+      "matches_regenerated_pixels": true,
+      "title": "Training correlation matrix",
+      "title_font_size": 23.0,
+      "captions": [
+        "Pearson correlations for 30 features and the binary Class label",
+        "Pearson r describes linear association."
+      ],
+      "labels": [
+        "Pearson r"
+      ],
+      "xscale": "linear",
+      "xlim": [
+        0.0,
+        31.0
+      ],
+      "axes_xlim": [
+        [
+          0.0,
+          31.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "color_range": [
+        -1.0,
+        1.0
+      ]
+    },
+    {
+      "file": "charts/07_top_features_correlated_with_fraud.png",
+      "width": 2352,
+      "height": 1608,
+      "dpi": 240,
+      "format": "PNG",
+      "nonblank": true,
+      "matches_regenerated_pixels": true,
+      "title": "Features most correlated with fraud",
+      "title_font_size": 23.0,
+      "captions": [
+        "Training split \u00b7 Ranked by absolute Pearson r",
+        "Class is coded 0 for genuine and 1 for fraudulent. Pearson r describes linear association."
+      ],
+      "labels": [
+        "Pearson r with Class"
+      ],
+      "xscale": "linear",
+      "xlim": [
+        -1.0,
+        1.0
+      ],
+      "axes_xlim": [
+        [
+          -1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "file": "charts/08_selected_pca_feature_distributions.png",
+      "width": 2784,
+      "height": 2160,
+      "dpi": 240,
+      "format": "PNG",
+      "nonblank": true,
+      "matches_regenerated_pixels": true,
+      "title": "Selected PCA component distributions",
+      "title_font_size": 23.0,
+      "captions": [
+        "Training split \u00b7 Components ranked by absolute Pearson correlation with Class",
+        "Within each panel, both classes use shared bins and are normalized to their own observed counts."
+      ],
+      "labels": [
+        "Anonymized PCA score",
+        "Share within class per bin",
+        "V17",
+        "Anonymized PCA score",
+        "Percent",
+        "V14",
+        "Anonymized PCA score",
+        "Share within class per bin",
+        "V12",
+        "Anonymized PCA score",
+        "Percent",
+        "V10"
+      ],
+      "xscale": "linear",
+      "xlim": [
+        -26.88129226455582,
+        10.925551430526589
+      ],
+      "axes_xlim": [
+        [
+          -26.88129226455582,
+          10.925551430526589
+        ],
+        [
+          -20.56277170217721,
+          9.103044959970653
+        ],
+        [
+          -19.86022298544102,
+          6.02296076068681
+        ],
+        [
+          -27.0049323651426,
+          26.1618060485496
+        ]
+      ]
+    },
+    {
+      "file": "charts/09_amount_outlier_boxplot.png",
+      "width": 2688,
+      "height": 1392,
+      "dpi": 240,
+      "format": "PNG",
+      "nonblank": true,
+      "matches_regenerated_pixels": true,
+      "title": "Transaction amount outliers",
+      "title_font_size": 23.0,
+      "captions": [
+        "Training split \u00b7 Outliers are amounts outside the 1.5\u00d7IQR fences",
+        "Lower fence -101.45. The boxplot omits flier points; the counts include all observed amounts."
+      ],
+      "labels": [
+        "Amount (linear detail)",
+        "Central range and upper fence",
+        "Transactions",
+        "Outlier counts"
+      ],
+      "xscale": "linear",
+      "xlim": [
+        0.0,
+        206.1584
+      ],
+      "axes_xlim": [
+        [
+          0.0,
+          206.1584
+        ],
+        [
+          0.0,
+          230110.4
+        ]
+      ]
+    },
+    {
+      "file": "charts/10_amount_vs_time_scatter.png",
+      "width": 2544,
+      "height": 1512,
+      "dpi": 240,
+      "format": "PNG",
+      "nonblank": true,
+      "matches_regenerated_pixels": true,
+      "title": "Transaction amount versus time",
+      "title_font_size": 23.0,
+      "captions": [
+        "Training split \u00b7 5,000 sampled genuine, all 344 fraud cases with observed coordinates \u00b7 Seed 42",
+        "Sampling changes the displayed class mix. Amount tick labels show original units."
+      ],
+      "labels": [
+        "Hours since the first recorded transaction",
+        "Amount (log(1 + Amount) spacing)"
+      ],
+      "xscale": "linear",
+      "xlim": [
+        0.0,
+        49.19772222222222
+      ],
+      "axes_xlim": [
+        [
+          0.0,
+          49.19772222222222
+        ]
+      ]
+    }
+  ],
+  "interactive_scatter_reproduced": true,
+  "executions": {
+    "pytest": {
+      "exit_code": 0,
+      "passed": 51,
+      "warnings": 4,
+      "summary": "51 passed, 4 warnings in 11.68s"
+    },
+    "dataset": {
+      "exit_code": 0
+    },
+    "phase2_split_verification": {
+      "exit_code": 0
+    },
+    "phase1_and_phase2_smoke": {
+      "exit_code": 0
+    },
+    "notebook": {
+      "exit_code": 0
+    }
+  },
+  "resolved_issues": [
+    "The training loader now reports clear input errors for a renamed NPY file and a truncated NPZ archive."
+  ],
+  "nonblocking_warnings": [
+    "The chart tests emit three Seaborn boxplot calls to deprecated Matplotlib vert and one Seaborn heatmap colormap set_bad deprecation warning.",
+    "The local Jupyter execution emits Windows ZMQ event-loop and kernel transport notices."
+  ],
+  "unresolved_issues": [],
+  "files_created_or_modified": [
+    "tests/test_eda.py",
+    "src/eda.py",
+    "outputs/eda/phase3_validation_report.json"
+  ]
+}
